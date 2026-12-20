@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Jjoo &amp; Stell: Cozy Couple Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #5A4032;
+    --ink-dark: #432E23;
+    --ink-soft: #8A6E5E;
+    --cream: #FFFDF8;
+    --cream-warm: #FFF6E9;
+    --butter: #FFF1A6;
+    --butter-deep: #E6CA68;
+    --peach: #F4C8B8;
+    --peach-soft: #FCE5DC;
+    --sky: #D8F1FC;
+    --sky-mid: #90CAE9;
+    --sky-deep: #62B4E0;
+    --pink: #FF94B5;
+    --pink-deep: #F06292;
+    --mint: #D7F5E6;
+    --lav: #EAE2FA;
+    --shadow: 0 10px 28px rgba(90, 64, 50, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Fredoka', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: #F6ECE1;
+  }
+
+  #app {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    transition: background 0.5s ease;
+  }
+
+  #app.cam-living  { background: linear-gradient(180deg, #F5E6D3 0%, #EAD2B8 100%); }
+  #app.cam-kitchen { background: linear-gradient(180deg, #EEF2E4 0%, #E0E3CD 100%); }
+  #app.cam-bath    { background: linear-gradient(180deg, #DDF2F8 0%, #C2E5F1 100%); }
+  #app.cam-bedroom { background: linear-gradient(180deg, #E8E0F5 0%, #CFC3E8 100%); }
+  #app.cam-outing  { background: linear-gradient(180deg, #CDE9FA 0%, #FBE0EC 100%); }
+
+  /* ================= COMPACT GLASSMORPHIC TOP HUD ================= */
+  .top-hud {
+    flex-shrink: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(255, 253, 248, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 2.5px solid rgba(90, 64, 50, 0.2);
+    box-shadow: 0 3px 14px rgba(90, 64, 50, 0.08);
+  }
+
+  .pet-card {
+    background: rgba(255, 255, 255, 0.88);
+    border: 2.2px solid rgba(90, 64, 50, 0.65);
+    border-radius: 15px;
+    padding: 4px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .pet-card.selected.jjoo {
+    background: #F0FAFF;
+    border-color: var(--sky-deep);
+    box-shadow: 0 0 0 3px rgba(126, 200, 242, 0.55);
+  }
+  .pet-card.selected.stell {
+    background: #FFFCE8;
+    border-color: #E2BE3B;
+    box-shadow: 0 0 0 3px rgba(247, 209, 84, 0.6);
+  }
+
+  .pet-card-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .mini-ava {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.8px solid var(--ink);
+    background: #FFF;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-ava svg { width: 100%; height: 100%; display: block; }
+  .pet-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-dark);
+    white-space: nowrap;
+  }
+  .room-chip {
+    margin-left: auto;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(90, 64, 50, 0.45);
+    background: #FFF5E8;
+    color: var(--ink-dark);
+    white-space: nowrap;
+  }
+  .room-chip.sleeping { background: #E3DBFA; }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 2.5px;
+    min-width: 0;
+  }
+  .mini-stat svg { width: 12px; height: 12px; flex-shrink: 0; display: block; }
+  .mini-bar {
+    flex: 1;
+    height: 5.5px;
+    background: #EDE0D2;
+    border-radius: 999px;
+    border: 1px solid rgba(90, 64, 50, 0.35);
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .mini-stat.low .mini-bar {
+    border-color: #D94F3E;
+    animation: pulseLow 1s infinite ease-in-out;
+  }
+
+  /* Center Economy Cluster */
+  .hud-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .econ-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #FFF;
+    color: var(--ink-dark);
+    white-space: nowrap;
+  }
+  .pill.lvl { background: var(--butter); }
+  .pill.coin { background: #FFF5C4; }
+  .pill.heart { background: #FFE3ED; }
+  .xp-track {
+    width: 40px;
+    height: 6px;
+    background: #FFF;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .xp-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF9BB8, #FF5C93);
+    transition: width 0.35s ease;
+  }
+  .hud-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tool-btn {
+    width: 28px;
+    height: 24px;
+    border-radius: 9px;
+    border: 2px solid var(--ink);
+    background: #FFF;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 2px 0 rgba(90, 64, 50, 0.16);
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .tool-btn:hover { background: var(--butter); }
+  .tool-btn:active { transform: translateY(1.5px); box-shadow: none; }
+  .tool-btn.playing { background: #FFD9E7; animation: pulseSoft 1.2s infinite ease-in-out; }
+
+  @media (max-width: 720px) {
+    .top-hud {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 4px;
+      padding: 5px 6px;
+    }
+    .hud-center {
+      grid-column: 1 / -1;
+      order: -1;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .xp-track { width: 28px; }
+    .pet-name { font-size: 10.5px; }
+    .room-chip { font-size: 8.5px; padding: 1px 4px; }
+    .mini-stat { gap: 1px; flex-direction: column; }
+    .mini-bar { width: 100%; height: 4.5px; }
+    .mini-stat svg { width: 10.5px; height: 10.5px; }
+  }
+
+  /* ================= 1280x720 HD 2.5D STAGE ================= */
+  .stage-viewport {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage-frame {
+    position: relative;
+    width: 100%;
+    max-width: calc((100dvh - 166px) * (1280 / 720));
+    aspect-ratio: 1280 / 720;
+    border-radius: 26px;
+    border: 3.5px solid var(--ink);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    background: #FFF8EE;
+    touch-action: none;
+  }
+
+  @media (max-width: 720px) {
+    .stage-frame {
+      max-width: 100%;
+      border-radius: 18px;
+      border-width: 2.5px;
+    }
+  }
+
+  #scene-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  /* Subtle floating animations inside SVG */
+  .dust-mote {
+    animation: dustFloat 6s infinite ease-in-out;
+  }
+  .pet-breath {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    animation: breathBob 3.2s infinite ease-in-out;
+  }
+  .pet-breath.delay { animation-delay: -1.4s; }
+  .pet-happy-bounce {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    animation: happyJump 0.48s ease-in-out 2;
+  }
+  .pet-chew {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    animation: chewMotion 0.34s ease-in-out 4;
+  }
+  .pet-sleep-breath {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    animation: sleepBreath 3.8s infinite ease-in-out;
+  }
+  .tail-wag {
+    transform-origin: 12% 78%;
+    transform-box: fill-box;
+    animation: wag 2.6s infinite ease-in-out;
+  }
+  .tail-wag-r {
+    transform-origin: 88% 78%;
+    transform-box: fill-box;
+    animation: wag 3s infinite ease-in-out reverse;
+  }
+  .note-bob {
+    transform-origin: center center;
+    transform-box: fill-box;
+    animation: noteTilt 2.4s infinite ease-in-out;
+  }
+  .phone-glow {
+    animation: screenPulse 1.4s infinite ease-in-out;
+  }
+  .water-shimmer {
+    animation: waterWave 3s infinite ease-in-out;
+  }
+
+  /* CRITICAL: Selection ONLY applies glowing SVG outline contour — NO zoom/scale! */
+  .pet-root {
+    cursor: pointer;
+    transition: filter 0.2s ease;
+  }
+  .pet-root.selected-jjoo {
+    filter: url(#outline-jjoo);
+  }
+  .pet-root.selected-stell {
+    filter: url(#outline-stell);
+  }
+
+  /* Empty room call buttons */
+  .empty-room-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    pointer-events: none;
+  }
+  .empty-room-overlay.show { display: flex; }
+  .empty-room-card {
+    pointer-events: auto;
+    background: rgba(255, 253, 248, 0.92);
+    backdrop-filter: blur(8px);
+    border: 2.5px solid var(--ink);
+    border-radius: 22px;
+    padding: 14px 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 90%;
+  }
+  .empty-room-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Active Outing Badge inside stage */
+  .outing-badge {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 24;
+    background: rgba(255, 253, 248, 0.92);
+    border: 2.2px solid var(--ink);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(90, 64, 50, 0.14);
+    white-space: nowrap;
+  }
+  .outing-badge.show { display: inline-flex; }
+
+  /* Speech bubbles (HTML overlay anchored to stage coords) */
+  .speech {
+    position: absolute;
+    z-index: 28;
+    min-width: 120px;
+    max-width: 240px;
+    background: #FFFDF8;
+    border: 2.6px solid var(--ink);
+    border-radius: 18px;
+    padding: 6px 12px;
+    font-size: clamp(10px, 1.25vw, 13.5px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink-dark);
+    text-align: center;
+    box-shadow: 0 4px 0 rgba(90, 64, 50, 0.16);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.86);
+    transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .speech.show {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+  .speech::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 9px 7px 0;
+    border-style: solid;
+    border-color: var(--ink) transparent transparent;
+  }
+
+  /* Particles & soap foam overlays */
+  .particle {
+    position: absolute;
+    z-index: 30;
+    pointer-events: none;
+    font-size: clamp(18px, 2.2vw, 28px);
+    animation: floatUp 1.15s ease-out forwards;
+  }
+  .soap-foam {
+    position: absolute;
+    z-index: 26;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.96), rgba(185,235,255,0.65) 68%, rgba(255,205,232,0.52));
+    border: 1.5px solid rgba(255,255,255,0.92);
+    pointer-events: none;
+    animation: popIn 0.2s ease;
+  }
+
+  /* ================= START / TITLE SCREEN OVERLAY ================= */
+  #start-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 44%, rgba(255, 250, 240, 0.34) 0%, rgba(90, 64, 50, 0.22) 100%);
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+    padding: 16px;
+  }
+  #start-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .title-glass {
+    background: rgba(255, 253, 248, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 3.5px solid var(--ink);
+    border-radius: 30px;
+    padding: 20px 36px;
+    text-align: center;
+    box-shadow: 0 14px 36px rgba(90, 64, 50, 0.24);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .title-logo {
+    margin: 0;
+    font-size: clamp(28px, 4.8vw, 50px);
+    font-weight: 700;
+    color: var(--ink-dark);
+    letter-spacing: 0.5px;
+    text-shadow: 0 3px 0 #FFF3A8;
+  }
+  .title-sub {
+    margin: 0;
+    font-size: clamp(13px, 1.8vw, 18px);
+    font-weight: 700;
+    color: var(--pink-deep);
+  }
+  .btn-start {
+    margin-top: 8px;
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 12px 44px;
+    font-family: inherit;
+    font-size: clamp(17px, 2.2vw, 22px);
+    font-weight: 700;
+    color: var(--ink-dark);
+    background: linear-gradient(180deg, #FFF7BD 0%, #FFD6E5 100%);
+    box-shadow: 0 6px 0 var(--ink), 0 10px 22px rgba(240, 98, 146, 0.32);
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--ink), 0 14px 26px rgba(240, 98, 146, 0.38); }
+  .btn-start:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--ink); }
+
+  /* ================= CONTEXT ACTION TRAY ================= */
+  .action-tray {
+    flex-shrink: 0;
+    z-index: 38;
+    background: rgba(255, 250, 242, 0.94);
+    border-top: 2px solid rgba(90, 64, 50, 0.22);
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-height: 46px;
+  }
+  .action-tray::-webkit-scrollbar { display: none; }
+
+  .act-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #FFF;
+    border: 2.2px solid var(--ink);
+    border-radius: 13px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-dark);
+    cursor: pointer;
+    box-shadow: 0 2.5px 0 rgba(90, 64, 50, 0.16);
+    white-space: nowrap;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .act-btn:hover { background: var(--butter); }
+  .act-btn:active { transform: translateY(2px); box-shadow: none; }
+  .act-btn.pink { background: #FFE2ED; }
+  .act-btn.sky  { background: var(--sky); }
+  .act-btn.active { background: #BFEAFF; border-color: #2678A8; }
+  .act-btn .badge {
+    font-size: 10px;
+    background: var(--butter);
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 0 5px;
+  }
+
+  /* ================= BOTTOM DOCK ================= */
+  .room-dock {
+    flex-shrink: 0;
+    z-index: 40;
+    background: #FFF3E5;
+    border-top: 3px solid var(--ink);
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .dock-btn {
+    border: 2px solid transparent;
+    background: transparent;
+    border-radius: 14px;
+    padding: 4px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .dock-btn .icon { font-size: 18px; line-height: 1.1; }
+  .dock-btn.active {
+    background: #FFFDF8;
+    border-color: var(--ink);
+    color: var(--ink-dark);
+    box-shadow: 0 2px 0 rgba(90, 64, 50, 0.16);
+    transform: translateY(-2px);
+  }
+  .dock-btn.together {
+    background: #FFE5EE;
+    border-color: rgba(240, 98, 146, 0.55);
+    color: #B03661;
+  }
+  .dock-btn.together:hover { background: #FFD2E2; }
+
+  /* ================= TOAST ================= */
+  .toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: var(--ink-dark);
+    color: #FFFDF8;
+    padding: 6px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    z-index: 140;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.22s ease;
+    max-width: 92vw;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ================= MODALS ================= */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(67, 46, 35, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-bg.open { display: flex; }
+
+  .modal-card {
+    width: 100%;
+    max-width: 500px;
+    max-height: 86dvh;
+    background: var(--cream);
+    border: 3.5px solid var(--ink);
+    border-radius: 26px;
+    box-shadow: 0 14px 36px rgba(67, 46, 35, 0.28);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    background: #FFF2DE;
+    border-bottom: 2.5px solid #EBDAC9;
+  }
+  .modal-head h2 { margin: 0; font-size: 17px; color: var(--ink-dark); }
+  .modal-body {
+    padding: 12px 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .item-card {
+    background: #FFF;
+    border: 2.2px solid var(--ink);
+    border-radius: 16px;
+    padding: 9px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .item-card.locked { opacity: 0.58; border-style: dashed; }
+  .item-card .emoji { font-size: 27px; }
+  .item-card .name { font-size: 12.5px; font-weight: 700; color: var(--ink-dark); }
+  .item-card .sub { font-size: 10.5px; font-weight: 600; color: var(--ink-soft); }
+
+  .cozy-btn {
+    border: 2.2px solid var(--ink);
+    background: var(--butter);
+    color: var(--ink-dark);
+    border-radius: 11px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2.5px 0 rgba(90, 64, 50, 0.16);
+  }
+  .cozy-btn:active { transform: translateY(1.5px); box-shadow: none; }
+  .cozy-btn.pink { background: #FFD8E6; }
+  .cozy-btn.sky  { background: var(--sky); }
+  .cozy-btn.danger { background: #FFD1CB; }
+  .cozy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .row-box {
+    background: #FFF;
+    border: 2px solid #E5D4C3;
+    border-radius: 14px;
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tab-row { display: flex; gap: 6px; }
+  .tab-btn {
+    flex: 1;
+    border: 2.2px solid var(--ink);
+    background: #FFF;
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--butter); }
+
+  /* Star Catch Mini-Game */
+  #mg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 115;
+    background: linear-gradient(180deg, #C7E8FF 0%, #FFE9F2 75%, #FFF7DB 100%);
+    display: none;
+    flex-direction: column;
+  }
+  #mg-overlay.open { display: flex; }
+  .mg-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: rgba(255, 253, 248, 0.94);
+    border-bottom: 3px solid var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  #mg-canvas { flex: 1; width: 100%; height: 100%; display: block; touch-action: none; }
+
+  /* Level Up Overlay */
+  #lu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    background: rgba(255, 244, 214, 0.9);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 20px;
+  }
+  #lu-overlay.open { display: flex; animation: popIn 0.25s ease; }
+
+  @keyframes breathBob {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(-2.5px) scale(1.012, 0.988); }
+  }
+  @keyframes happyJump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-18px) scale(0.95, 1.07); }
+    75% { transform: translateY(0) scale(1.05, 0.95); }
+  }
+  @keyframes chewMotion {
+    0%, 100% { transform: scale(1, 1); }
+    50% { transform: scale(1.045, 0.95) translateY(3px); }
+  }
+  @keyframes sleepBreath {
+    0%, 100% { transform: scale(1.01, 0.98); }
+    50% { transform: scale(1.03, 0.96); }
+  }
+  @keyframes wag {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(9deg); }
+  }
+  @keyframes noteTilt {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(6deg) translateY(-2.5px); }
+  }
+  @keyframes screenPulse {
+    0%, 100% { opacity: 0.78; }
+    50% { opacity: 1; }
+  }
+  @keyframes waterWave {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+  }
+  @keyframes dustFloat {
+    0%, 100% { transform: translate(0, 0); opacity: 0.45; }
+    50% { transform: translate(12px, -18px); opacity: 0.92; }
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+    100% { opacity: 0; transform: translate(-50%, -68px) scale(1.3); }
+  }
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.86); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulseLow {
+    0%, 100% { box-shadow: none; }
+    50% { box-shadow: 0 0 0 2.5px rgba(217, 79, 62, 0.36); }
+  }
+  @keyframes pulseSoft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+</style>
+</head>
+<body>
+
+<div id="app" class="cam-living">
+  <!-- COMPACT TOP HUD -->
+  <header class="top-hud">
+    <!-- Jjoojebi mini card -->
+    <div class="pet-card jjoo" id="card-jjoo" title="Click to jump to Jjoojebi & select">
+      <div class="pet-card-top">
+        <div class="mini-ava" id="ava-jjoo"></div>
+        <span class="pet-name">Jjoojebi</span>
+        <span class="room-chip" id="chip-jjoo">Living</span>
+      </div>
+      <div class="stat-strip" id="bars-jjoo"></div>
+    </div>
+
+    <!-- Center Economy -->
+    <div class="hud-center">
+      <div class="econ-row">
+        <div class="pill lvl" id="pill-lvl" title="Level & XP">
+          <span id="txt-lvl">Lv.1</span>
+          <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+        </div>
+        <div class="pill coin" title="Coins">🪙 <span id="txt-coins">180</span></div>
+        <div class="pill heart" title="Hearts">❤️ <span id="txt-hearts">30</span></div>
+      </div>
+      <div class="hud-tools">
+        <button class="tool-btn" id="btn-shop" title="Food Shop & Wardrobe">🛍️</button>
+        <button class="tool-btn" id="btn-memories" title="Memories">💌</button>
+        <button class="tool-btn" id="btn-music" title="Music: Rude · Hearts2Hearts">🎵</button>
+        <button class="tool-btn" id="btn-settings" title="Settings & Save">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Stellnyang mini card -->
+    <div class="pet-card stell" id="card-stell" title="Click to jump to Stellnyang & select">
+      <div class="pet-card-top">
+        <div class="mini-ava" id="ava-stell"></div>
+        <span class="pet-name">Stellnyang</span>
+        <span class="room-chip" id="chip-stell">Living</span>
+      </div>
+      <div class="stat-strip" id="bars-stell"></div>
+    </div>
+  </header>
+
+  <!-- HD 1280×720 2.5D STAGE -->
+  <main class="stage-viewport">
+    <div class="stage-frame" id="stage-frame">
+      <svg id="scene-svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Glowing contour outline filters (NO ZOOM!) -->
+          <filter id="outline-jjoo" x="-25%" y="-25%" width="150%" height="150%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="DILATED" />
+            <feFlood flood-color="#70C4F2" flood-opacity="1" result="COLOR" />
+            <feComposite in="COLOR" in2="DILATED" operator="in" result="GLOW" />
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#70C4F2" flood-opacity="0.85" result="SOFT" />
+            <feMerge>
+              <feMergeNode in="SOFT" />
+              <feMergeNode in="GLOW" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="outline-stell" x="-25%" y="-25%" width="150%" height="150%">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="DILATED" />
+            <feFlood flood-color="#F7D154" flood-opacity="1" result="COLOR" />
+            <feComposite in="COLOR" in2="DILATED" operator="in" result="GLOW" />
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#F7D154" flood-opacity="0.9" result="SOFT" />
+            <feMerge>
+              <feMergeNode in="SOFT" />
+              <feMergeNode in="GLOW" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- Shared 3D Soft Pastel Gradients -->
+          <linearGradient id="gWallWarm" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF5E6" /><stop offset="100%" stop-color="#F1DFCA" />
+          </linearGradient>
+          <linearGradient id="gFloorOak" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E8C69F" /><stop offset="100%" stop-color="#C99B6E" />
+          </linearGradient>
+          <linearGradient id="gSofa" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFDF8" /><stop offset="68%" stop-color="#EFE4D6" /><stop offset="100%" stop-color="#D8C7B4" />
+          </linearGradient>
+          <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E2B98F" /><stop offset="100%" stop-color="#BD8B5E" />
+          </linearGradient>
+          <linearGradient id="gSunbeam" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(255,248,200,0.52)" />
+            <stop offset="100%" stop-color="rgba(255,248,200,0)" />
+          </linearGradient>
+          <linearGradient id="gSkyDay" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A8DCF7" /><stop offset="100%" stop-color="#E7F6FE" />
+          </linearGradient>
+          <linearGradient id="gSkyNight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E2852" /><stop offset="100%" stop-color="#4B4F8A" />
+          </linearGradient>
+          <linearGradient id="gFridge" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E4F5FE" /><stop offset="55%" stop-color="#BFE3F7" /><stop offset="100%" stop-color="#9BCBE8" />
+          </linearGradient>
+          <linearGradient id="gTileBath" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E8F8FD" /><stop offset="100%" stop-color="#C9EBF6" />
+          </linearGradient>
+          <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(162,226,252,0.88)" /><stop offset="100%" stop-color="rgba(96,190,235,0.88)" />
+          </linearGradient>
+          <linearGradient id="gDuvet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F6F0FF" /><stop offset="65%" stop-color="#DDD0F5" /><stop offset="100%" stop-color="#BFB0DF" />
+          </linearGradient>
+          <linearGradient id="gJJBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" /><stop offset="72%" stop-color="#FFFFFF" /><stop offset="100%" stop-color="#DCECF7" />
+          </linearGradient>
+          <linearGradient id="gStarHood" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFBE4" /><stop offset="28%" stop-color="#FFF1A6" /><stop offset="100%" stop-color="#E6CA68" />
+          </linearGradient>
+          <linearGradient id="gPhoneScreen" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9CE0FF" /><stop offset="50%" stop-color="#FFC2DE" /><stop offset="100%" stop-color="#FFF5A8" />
+          </linearGradient>
+          <radialGradient id="gLampGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,232,145,0.68)" />
+            <stop offset="60%" stop-color="rgba(255,214,112,0.22)" />
+            <stop offset="100%" stop-color="rgba(255,214,112,0)" />
+          </radialGradient>
+        </defs>
+
+        <!-- Dynamic Room Layers -->
+        <g id="layer-bg"></g>
+        <g id="layer-pets"></g>
+        <g id="layer-fg"></g>
+        <g id="layer-lighting"></g>
+      </svg>
+
+      <!-- Outing Banner -->
+      <div class="outing-badge" id="outing-badge">
+        <span id="outing-title">🌸 Park Picnic</span>
+        <button class="cozy-btn pink" id="btn-return-home" style="padding:3px 10px;font-size:11px;">Return Home</button>
+      </div>
+
+      <!-- Empty Room Quick Call Overlay -->
+      <div class="empty-room-overlay" id="empty-room-overlay">
+        <div class="empty-room-card">
+          <div style="font-size:14px;font-weight:700;" id="empty-room-title">No one is in this room right now</div>
+          <div class="empty-room-btns">
+            <button class="cozy-btn sky" id="call-jjoo">Call Jjoojebi here</button>
+            <button class="cozy-btn" id="call-stell">Call Stellnyang here</button>
+            <button class="cozy-btn pink" id="call-both">Bring Both Here 💕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speech Bubbles -->
+      <div class="speech" id="speech-jjoo"></div>
+      <div class="speech" id="speech-stell"></div>
+
+      <!-- Start / Title Screen Overlay -->
+      <div id="start-overlay">
+        <div class="title-glass">
+          <div style="font-size:24px;">✨🐾💕⭐</div>
+          <h1 class="title-logo">Jjoo &amp; Stell</h1>
+          <p class="title-sub">Cozy Couple Home</p>
+          <button class="btn-start" id="btn-start">START</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- CONTEXT ACTION TRAY -->
+  <section class="action-tray" id="action-tray"></section>
+
+  <!-- BOTTOM DOCK -->
+  <nav class="room-dock" aria-label="Rooms">
+    <button class="dock-btn active" data-room="living"><span class="icon">🛋️</span><span>Living</span></button>
+    <button class="dock-btn" data-room="kitchen"><span class="icon">🍓</span><span>Kitchen</span></button>
+    <button class="dock-btn" data-room="bath"><span class="icon">🛁</span><span>Bath</span></button>
+    <button class="dock-btn" data-room="bedroom"><span class="icon">🛏️</span><span>Bedroom</span></button>
+    <button class="dock-btn" data-room="outings"><span class="icon">🎡</span><span>Outings</span></button>
+    <button class="dock-btn together" id="btn-together"><span class="icon">🤝</span><span>Together</span></button>
+  </nav>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SHOP & WARDROBE MODAL -->
+<div class="modal-bg" id="modal-shop">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>🛍️ Shop &amp; Wardrobe</h2>
+      <button class="tool-btn" data-close="modal-shop">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-row">
+        <button class="tab-btn active" data-shoptab="food">🍓 Food Shop</button>
+        <button class="tab-btn" data-shoptab="wardrobe">🎀 Wardrobe</button>
+      </div>
+      <div class="row-box" id="wardrobe-target-row" style="display:none;">
+        <span>Dress up:</span>
+        <div style="display:flex;gap:6px;">
+          <button class="cozy-btn sky" id="dress-jjoo">Jjoojebi</button>
+          <button class="cozy-btn" id="dress-stell">Stellnyang</button>
+        </div>
+      </div>
+      <div class="grid-2" id="shop-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- OUTINGS MODAL -->
+<div class="modal-bg" id="modal-outings">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>🎡 Outings &amp; Dates</h2>
+      <button class="tool-btn" data-close="modal-outings">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="row-box" style="flex-wrap:wrap;">
+        <span>💱 Exchange:</span>
+        <div style="display:flex;gap:5px;">
+          <button class="cozy-btn pink" id="ex-h2c">5 ❤️ → 25 🪙</button>
+          <button class="cozy-btn sky" id="ex-c2h">30 🪙 → 5 ❤️</button>
+        </div>
+      </div>
+      <div class="grid-2" id="outings-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MEMORIES MODAL -->
+<div class="modal-bg" id="modal-memories">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>💌 Couple Memories</h2>
+      <button class="tool-btn" data-close="modal-memories">✕</button>
+    </div>
+    <div class="modal-body" id="memories-body"></div>
+  </div>
+</div>
+
+<!-- MUSIC MODAL -->
+<div class="modal-bg" id="modal-music">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>🎵 Rude · Hearts2Hearts</h2>
+      <button class="tool-btn" data-close="modal-music">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="row-box" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span>Track: <b id="track-label">Cozy Synth Pop BGM</b></span>
+          <button class="cozy-btn pink" id="btn-bgm-toggle">Play ▶</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-soft);margin-top:6px;">
+          Volume <input type="range" id="bgm-vol" min="0" max="1" step="0.05" value="0.45" style="flex:1;" />
+        </label>
+      </div>
+      <div class="row-box" style="flex-direction:column;align-items:stretch;gap:6px;">
+        <span>Load your own <b>Rude · Hearts2Hearts</b> MP3 file:</span>
+        <label class="cozy-btn sky" style="text-align:center;display:block;">
+          Load MP3
+          <input type="file" id="input-rude" accept="audio/*" style="display:none;" />
+        </label>
+        <span style="font-size:10px;color:var(--ink-soft);">Tip: Place <code>rude.mp3</code> next to <code>index.html</code> on GitHub Pages to auto-load!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS & SAVE MODAL -->
+<div class="modal-bg" id="modal-settings">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>⚙️ Settings &amp; Save</h2>
+      <button class="tool-btn" data-close="modal-settings">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="row-box">
+        <span>Sound Effects &amp; Pet Voices</span>
+        <button class="cozy-btn" id="btn-mute">🔊 ON</button>
+      </div>
+      <div class="row-box">
+        <span>Export JSON Save Backup</span>
+        <button class="cozy-btn sky" id="btn-export">Export</button>
+      </div>
+      <div class="row-box">
+        <span>Import JSON Save Backup</span>
+        <label class="cozy-btn" style="cursor:pointer;">Import<input type="file" id="input-import" accept=".json,application/json" style="display:none;" /></label>
+      </div>
+      <div class="row-box">
+        <span>Reset Progress (Lv.1)</span>
+        <button class="cozy-btn danger" id="btn-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAR CATCH MINI-GAME -->
+<div id="mg-overlay">
+  <div class="mg-hud">
+    <span>⭐ Score: <b id="mg-score">0</b></span>
+    <span>⏱️ <b id="mg-time">45</b>s</span>
+    <span id="mg-lives">❤️❤️❤️</span>
+    <button class="tool-btn" id="btn-mg-exit">✕</button>
+  </div>
+  <canvas id="mg-canvas"></canvas>
+</div>
+
+<!-- LEVEL UP OVERLAY -->
+<div id="lu-overlay">
+  <div style="font-size:52px;">🎉💖⭐</div>
+  <h2 id="lu-title" style="margin:0;font-size:28px;">Level 2!</h2>
+  <p id="lu-desc" style="margin:0;font-size:14px;font-weight:700;max-width:320px;"></p>
+  <button class="cozy-btn pink" id="btn-lu-close" style="font-size:15px;padding:8px 26px;">Yay! 💕</button>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     STAT SVG ICONS
+  ========================================================= */
+  const ICON_STRAWBERRY = `<svg viewBox="0 0 24 24"><path d="M12 6 C7 6, 5 11, 7 16 C8.5 19.5, 11 21, 12 21 C13 21, 15.5 19.5, 17 16 C19 11, 17 6, 12 6 Z" fill="#FF6B8B" stroke="#5A4032" stroke-width="1.8"/><path d="M9 6 L12 3 L15 6 L12 8 Z" fill="#6BD18C" stroke="#5A4032" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="12" r="0.9" fill="#FFF3A8"/><circle cx="14" cy="12" r="0.9" fill="#FFF3A8"/><circle cx="12" cy="16" r="0.9" fill="#FFF3A8"/></svg>`;
+  const ICON_BALL = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#90CAE9" stroke="#5A4032" stroke-width="1.8"/><path d="M4.5 12 Q12 6 19.5 12" fill="none" stroke="#FFF1A6" stroke-width="2.5"/><circle cx="12" cy="12" r="2.8" fill="#FF94B5" stroke="#5A4032" stroke-width="1.4"/></svg>`;
+  const ICON_CAKE = `<svg viewBox="0 0 24 24"><path d="M4 13 L18 7 L20 13 V19 H4 Z" fill="#FFF3D6" stroke="#5A4032" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 13 H20 V16 H4 Z" fill="#F4C8B8"/><circle cx="12" cy="8" r="2.6" fill="#FF6B8B" stroke="#5A4032" stroke-width="1.3"/></svg>`;
+  const ICON_YARN = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#F4C8B8" stroke="#5A4032" stroke-width="1.8"/><path d="M5.5 9.5 Q12 14 18.5 9 M5 14 Q12 18 19 13" fill="none" stroke="#FFF1A6" stroke-width="1.8" stroke-linecap="round"/><path d="M18 17 Q21 21 22 18" fill="none" stroke="#5A4032" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  const ICON_CLEAN = `<svg viewBox="0 0 24 24"><circle cx="10" cy="13" r="6" fill="#C9EEFF" stroke="#5A4032" stroke-width="1.6"/><circle cx="17" cy="8" r="3.5" fill="#E6F7FF" stroke="#5A4032" stroke-width="1.4"/><circle cx="8" cy="11" r="1.4" fill="#FFF"/></svg>`;
+  const ICON_ENERGY = `<svg viewBox="0 0 24 24"><path d="M15 4 A8 8 0 1 0 20 16 A6.5 6.5 0 1 1 15 4 Z" fill="#FCE67D" stroke="#5A4032" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const ICON_LOVE = `<svg viewBox="0 0 24 24"><path d="M12 20 C6 15.5, 4 12, 4 8.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 20 8.5 C20 12, 18 15.5, 12 20 Z" fill="#FF85B3" stroke="#5A4032" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+
+  /* =========================================================
+     CATALOG: FOODS (8), ACCESSORIES (8), OUTINGS (9)
+  ========================================================= */
+  const FOODS = [
+    { id: 'strawberry', name: 'Fresh Strawberry',  emoji: '🍓', cost: 10, full: 22, fun: 4,  fav: 'jjoo' },
+    { id: 'shortcake',  name: 'Shortcake Slice',   emoji: '🍰', cost: 14, full: 26, fun: 8,  fav: 'stell' },
+    { id: 'milkcookie', name: 'Milk & Cookies',    emoji: '🍪', cost: 15, full: 24, fun: 7,  fav: null },
+    { id: 'ramen',      name: 'Ramen Bowl',        emoji: '🍜', cost: 22, full: 36, fun: 6,  fav: null },
+    { id: 'pancake',    name: 'Pancake Stack',     emoji: '🥞', cost: 20, full: 32, fun: 9,  fav: null },
+    { id: 'bento',      name: 'Bento Box',         emoji: '🍱', cost: 26, full: 40, fun: 8,  fav: null },
+    { id: 'parfait',    name: 'Ice Cream Parfait', emoji: '🍨', cost: 18, full: 20, fun: 15, fav: 'stell' },
+    { id: 'teaset',     name: 'Couple Tea Set',    emoji: '🫖', cost: 28, full: 34, fun: 16, fav: 'jjoo' }
+  ];
+
+  const ACCESSORIES = [
+    { id: 'none',     name: 'None',           emoji: '✨', cost: 0,   minLv: 1 },
+    { id: 'crown',    name: 'Crown',          emoji: '👑', cost: 90,  minLv: 2 },
+    { id: 'bow',      name: 'Bunny Bow',      emoji: '🎀', cost: 40,  minLv: 1 },
+    { id: 'flower',   name: 'Flower Clip',    emoji: '🌼', cost: 45,  minLv: 1 },
+    { id: 'glasses',  name: 'Round Glasses',  emoji: '👓', cost: 55,  minLv: 2 },
+    { id: 'scarf',    name: 'Heart Scarf',    emoji: '🧣', cost: 65,  minLv: 2 },
+    { id: 'starcap',  name: 'Star Cap',       emoji: '🧢', cost: 75,  minLv: 3 },
+    { id: 'halo',     name: 'Angel Halo',     emoji: '😇', cost: 120, minLv: 4 },
+    { id: 'stickers', name: 'Blush Stickers', emoji: '💗', cost: 35,  minLv: 1 }
+  ];
+
+  const OUTINGS = [
+    { id: 'park',     name: 'Park Picnic',       emoji: '🌸', lv: 1,  coins: 20,  hearts: 8,  skyA: '#B6E4FA', skyB: '#FFEAF2', hill: '#B9E8C4' },
+    { id: 'cafe',     name: 'Sweet Café',        emoji: '☕', lv: 1,  coins: 25,  hearts: 10, skyA: '#FCE7D4', skyB: '#FFF6E8', hill: '#E5C2A2' },
+    { id: 'zoo',      name: 'Zoo Adventure',     emoji: '🐼', lv: 2,  coins: 35,  hearts: 14, skyA: '#A9DFF9', skyB: '#E7F9E8', hill: '#A2D99B' },
+    { id: 'beach',    name: 'Sunset Beach',      emoji: '🌅', lv: 3,  coins: 45,  hearts: 18, skyA: '#FFAD9E', skyB: '#FFF0A8', hill: '#7CC6EC' },
+    { id: 'lantern',  name: 'Night Lantern Walk',emoji: '🏮', lv: 4,  coins: 55,  hearts: 22, skyA: '#1F2A56', skyB: '#5B4E8A', hill: '#3A6B5C' },
+    { id: 'arcade',   name: 'Retro Arcade',      emoji: '🕹️', lv: 5,  coins: 65,  hearts: 26, skyA: '#35245E', skyB: '#7E4396', hill: '#4E317A' },
+    { id: 'farm',     name: 'Strawberry Farm',   emoji: '🍓', lv: 6,  coins: 80,  hearts: 32, skyA: '#B8E5FC', skyB: '#FFE6EE', hill: '#9FD99C' },
+    { id: 'aquarium', name: 'Ocean Aquarium',    emoji: '🐠', lv: 8,  coins: 110, hearts: 42, skyA: '#0E4E75', skyB: '#2A95BF', hill: '#135D82' },
+    { id: 'rooftop',  name: 'Starry Rooftop',    emoji: '🌃', lv: 10, coins: 150, hearts: 55, skyA: '#171C42', skyB: '#494278', hill: '#393259' }
+  ];
+
+  const CHAT_PAIRS = {
+    living: [
+      ["Unnie, it's your turn to play!", "Hehe okay baby, my turn~"],
+      ["Holding your hand feels so warm.", "Always right here with you, Stell 💕"],
+      ["Want a strawberry from the table?", "Only if you share the cake with me!"],
+      ["You look so cozy in your star hood.", "And you're the cutest pouty unnie!"]
+    ],
+    kitchen: [
+      ["Want a strawberry?", "Yes please, Unnie! Feed me one~"],
+      ["This shortcake is so fluffy!", "Careful, you got cream on your cheek."],
+      ["Munch munch... delicious!", "Eating together makes everything sweeter."]
+    ],
+    bath: [
+      ["Look at my bubble crown, Unnie!", "So silly~ hold still while I rinse you!"],
+      ["The rubber ducky is smiling at us.", "Because we're the cleanest cuties!"]
+    ],
+    bedroom: [
+      ["Goodnight, Jjoo Unnie.", "Sweet dreams, my little star 💕"],
+      ["Hold my paw until I fall asleep?", "I won't let go all night."]
+    ],
+    outing: [
+      ["Let's take a picture to remember today!", "Best date ever with you!"],
+      ["Everything looks magical out here.", "Especially when we're holding hands 💕"]
+    ]
+  };
+
+  /* =========================================================
+     STATE & PERSISTENCE (INDEPENDENT ROOMS + FAST EARLY XP)
+  ========================================================= */
+  const SAVE_KEY = 'jjoo_stell_hd_v3';
+  const xpNeeded = (lv) => Math.round(60 * Math.pow(1.42, lv - 1));
+
+  const defaultState = {
+    camera: 'living',
+    selected: null,        // null | 'jjoo' | 'stell'
+    activeOuting: 'park',
+    lampOn: true,
+    level: 1,
+    xp: 0,
+    coins: 180,
+    hearts: 30,
+    muted: false,
+    bgmVol: 0.45,
+    ownedAcc: ['none', 'bow'],
+    memories: ['First Day Holding Hands'],
+    pets: {
+      jjoo:  { room: 'living', activity: 'holdHands', food: null, full: 82, fun: 80, clean: 88, energy: 86, love: 72, acc: 'none' },
+      stell: { room: 'living', activity: 'holdHands', food: null, full: 84, fun: 82, clean: 90, energy: 84, love: 74, acc: 'none' }
+    },
+    lastSaved: Date.now()
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const p = JSON.parse(raw);
+      return {
+        ...structuredClone(defaultState),
+        ...p,
+        ownedAcc: Array.from(new Set(['none', ...(p.ownedAcc || [])])),
+        memories: Array.isArray(p.memories) ? p.memories : ['First Day Holding Hands'],
+        pets: {
+          jjoo: { ...defaultState.pets.jjoo, ...(p.pets?.jjoo || {}) },
+          stell: { ...defaultState.pets.stell, ...(p.pets?.stell || {}) }
+        }
+      };
+    } catch { return structuredClone(defaultState); }
+  }
+
+  let state = loadState();
+  const clamp = (n) => Math.max(0, Math.min(100, n));
+  function saveState() {
+    state.lastSaved = Date.now();
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  /* =========================================================
+     AUDIO: PET VOICES, SFX, RUDE.MP3 / SYNTH BGM
+  ========================================================= */
+  let audioCtx = null, customBgm = null, synthTimer = null, bgmPlaying = false, synthStep = 0;
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function tone(f1, f2, dur, type = 'sine', vol = 0.07, delay = 0) {
+    if (state.muted) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const t0 = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f1, t0);
+    if (f2 !== f1) osc.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(vol, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+  }
+  function petVoice(id, mood = 'happy') {
+    if (id === 'jjoo') {
+      if (mood === 'pet') { tone(500, 650, 0.1, 'triangle', 0.06); tone(600, 740, 0.11, 'sine', 0.05, 0.08); }
+      else tone(520, 680, 0.11, 'triangle', 0.06);
+    } else {
+      if (mood === 'pet') { tone(780, 1020, 0.11, 'sine', 0.06); tone(1120, 1300, 0.12, 'triangle', 0.045, 0.08); }
+      else tone(760, 1080, 0.12, 'sine', 0.06);
+    }
+  }
+  function sfx(k) {
+    if (k === 'click') tone(660, 820, 0.06, 'sine', 0.05);
+    if (k === 'coin') { tone(980, 1320, 0.08, 'triangle', 0.07); tone(1320, 1560, 0.12, 'sine', 0.06, 0.07); }
+    if (k === 'heart') { tone(720, 940, 0.1, 'sine', 0.06); tone(920, 1180, 0.13, 'triangle', 0.05, 0.08); }
+    if (k === 'bubble') tone(500 + Math.random()*300, 980, 0.07, 'sine', 0.05);
+    if (k === 'flush') tone(320, 110, 0.35, 'sawtooth', 0.04);
+    if (k === 'bite') tone(440, 260, 0.08, 'triangle', 0.06);
+    if (k === 'level') [523, 659, 784, 1046].forEach((f, i) => tone(f, f * 1.02, 0.16, 'triangle', 0.08, i * 0.08));
+  }
+  const synthNotes = [523, 659, 784, 659, 880, 784, 659, 587, 523, 659, 784, 1046, 880, 784, 659, 523];
+  function toggleBgm() {
+    ensureAudio();
+    bgmPlaying = !bgmPlaying;
+    document.getElementById('btn-bgm-toggle').textContent = bgmPlaying ? 'Pause ⏸' : 'Play ▶';
+    document.getElementById('btn-music').classList.toggle('playing', bgmPlaying);
+    if (bgmPlaying) {
+      if (customBgm) { customBgm.volume = state.bgmVol; customBgm.play().catch(() => {}); }
+      else {
+        if (synthTimer) clearInterval(synthTimer);
+        synthTimer = setInterval(() => {
+          if (!bgmPlaying || customBgm || state.muted) return;
+          const f = synthNotes[synthStep++ % synthNotes.length];
+          tone(f, f, 0.18, 'triangle', 0.042 * state.bgmVol);
+        }, 260);
+      }
+      toast('♪ Playing: ' + document.getElementById('track-label').textContent);
+    } else {
+      if (customBgm) customBgm.pause();
+      if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+    }
+  }
+  fetch('./rude.mp3', { method: 'HEAD' }).then(r => {
+    if (r.ok && !customBgm) {
+      customBgm = new Audio('./rude.mp3'); customBgm.loop = true;
+      document.getElementById('track-label').textContent = 'Rude · Hearts2Hearts';
+    }
+  }).catch(() => {});
+
+  /* =========================================================
+     HELPERS: TOAST, PARTICLES, SPEECH, XP & HEARTS
+  ========================================================= */
+  let toastT = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  function particle(emoji, xPct, yPct) {
+    const p = document.createElement('div');
+    p.className = 'particle'; p.textContent = emoji;
+    p.style.left = xPct + '%'; p.style.top = yPct + '%';
+    document.getElementById('stage-frame').appendChild(p);
+    setTimeout(() => p.remove(), 1150);
+  }
+  function say(id, text, ms = 2700) {
+    const el = document.getElementById('speech-' + id);
+    if (!el || state.pets[id].room !== state.camera) return;
+    el.textContent = text;
+    const xPct = id === 'jjoo' ? 37 : 63;
+    const yPct = state.camera === 'bedroom' ? 34 : 28;
+    el.style.left = xPct + '%';
+    el.style.top = yPct + '%';
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), ms);
+  }
+  function addXp(amount) {
+    state.xp += amount;
+    let need = xpNeeded(state.level);
+    while (state.xp >= need) {
+      state.xp -= need;
+      state.level++;
+      need = xpNeeded(state.level);
+      const bonus = 35 + state.level * 15;
+      state.coins += bonus;
+      const unlocked = OUTINGS.filter(o => o.lv === state.level).map(o => o.name);
+      sfx('level');
+      document.getElementById('lu-title').textContent = `Level ${state.level}!`;
+      document.getElementById('lu-desc').textContent =
+        `+${bonus} Coins 🪙` + (unlocked.length ? ` • Unlocked Outing: ${unlocked.join(', ')}!` : ' • Your love grows stronger!');
+      document.getElementById('lu-overlay').classList.add('open');
+    }
+  }
+  function petsInRoom(room) {
+    return ['jjoo', 'stell'].filter(id => state.pets[id].room === room);
+  }
+  function targetInView() {
+    const inView = petsInRoom(state.camera);
+    if (state.selected && state.pets[state.selected].room === state.camera) return [state.selected];
+    return inView;
+  }
+
+  /* =========================================================
+     ACCESSORIES SVG (RENDERED ON BOTH PETS IN ALL POSES)
+  ========================================================= */
+  function accessorySVG(id) {
+    switch (id) {
+      case 'crown':
+        return `<g transform="translate(0,-94)"><polygon points="-24,10 -18,-14 -6,0 0,-18 6,0 18,-14 24,10" fill="#FFE66D" stroke="#5A4032" stroke-width="3.2" stroke-linejoin="round"/></g>`;
+      case 'bow':
+        return `<g transform="translate(26,-62) rotate(14)"><ellipse cx="-14" cy="0" rx="12" ry="7.5" fill="#FF94B5" stroke="#5A4032" stroke-width="2.8"/><ellipse cx="14" cy="0" rx="12" ry="7.5" fill="#FF94B5" stroke="#5A4032" stroke-width="2.8"/><circle cx="0" cy="0" r="5" fill="#FFE2EC" stroke="#5A4032" stroke-width="2.4"/></g>`;
+      case 'flower':
+        return `<g transform="translate(36,-48)"><circle cx="0" cy="0" r="10" fill="#FFF" stroke="#5A4032" stroke-width="2.4"/><circle cx="-9" cy="-5" r="7" fill="#FFF" stroke="#5A4032" stroke-width="2"/><circle cx="9" cy="-5" r="7" fill="#FFF" stroke="#5A4032" stroke-width="2"/><circle cx="0" cy="-1" r="5" fill="#FFD166"/></g>`;
+      case 'glasses':
+        return `<g transform="translate(0,-14)"><circle cx="-24" cy="0" r="14" fill="rgba(255,255,255,0.28)" stroke="#5A4032" stroke-width="3"/><circle cx="24" cy="0" r="14" fill="rgba(255,255,255,0.28)" stroke="#5A4032" stroke-width="3"/><line x1="-10" y1="0" x2="10" y2="0" stroke="#5A4032" stroke-width="3"/></g>`;
+      case 'scarf':
+        return `<g transform="translate(0,36)"><path d="M-32 0 Q0 12 32 0" fill="none" stroke="#FF94B5" stroke-width="11" stroke-linecap="round"/><rect x="10" y="2" width="13" height="22" rx="5" fill="#FF94B5" stroke="#5A4032" stroke-width="2.6"/></g>`;
+      case 'starcap':
+        return `<g transform="translate(0,-76)"><path d="M-40 10 C-36 -22, 36 -22, 40 10 Z" fill="#90CAE9" stroke="#5A4032" stroke-width="3"/><path d="M-42 10 Q0 2 48 14" fill="none" stroke="#5A4032" stroke-width="5" stroke-linecap="round"/></g>`;
+      case 'halo':
+        return `<g transform="translate(0,-104)"><ellipse cx="0" cy="0" rx="28" ry="8" fill="none" stroke="#FFE169" stroke-width="5"/><ellipse cx="0" cy="0" rx="28" ry="8" fill="none" stroke="#FFF9D2" stroke-width="2"/></g>`;
+      case 'stickers':
+        return `<g transform="translate(0,0)"><path d="M-42 -2 L-39 3 L-34 3 L-38 7 L-37 12 L-42 9 L-47 12 L-46 7 L-50 3 L-45 3 Z" fill="#FF94B5"/><path d="M42 -2 L45 3 L50 3 L46 7 L47 12 L42 9 L37 12 L38 7 L34 3 L39 3 Z" fill="#FF94B5"/></g>`;
+      default: return '';
+    }
+  }
+
+  /* =========================================================
+     EXACT FAITHFUL 3D CEL-SHADED INLINE SVG RIGS
+  ========================================================= */
+  let blinking = { jjoo: false, stell: false };
+  let happyPulse = { jjoo: false, stell: false };
+
+  function renderJjoojebiSVG(x, y, pose, isBed) {
+    const isSel = state.selected === 'jjoo';
+    const isSleep = pose === 'sleep';
+    const isHappy = pose === 'play' || pose === 'holdHands' || happyPulse.jjoo;
+    const isEat = pose === 'eat';
+    const isPhone = pose === 'phone';
+    const isClosed = isSleep || blinking.jjoo;
+    const rot = isBed ? 'rotate(-10)' : '';
+    const animCls = isSleep ? 'pet-sleep-breath' : happyPulse.jjoo ? 'pet-happy-bounce' : isEat ? 'pet-chew' : 'pet-breath';
+
+    // Arm geometry per pose
+    let arms = `
+      <path d="M-30 34 C-50 38, -50 64, -30 62" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M30 34 C50 38, 50 64, 30 62" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>`;
+    if (pose === 'holdHands') {
+      arms = `
+        <path d="M-30 34 C-52 38, -52 64, -30 60" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M30 36 C54 38, 76 42, 92 48" fill="none" stroke="#5A4032" stroke-width="20" stroke-linecap="round"/>
+        <path d="M30 36 C54 38, 76 42, 92 48" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>`;
+    } else if (pose === 'phone') {
+      arms = `
+        <path d="M-30 36 C-46 52, -26 66, -12 58" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M30 36 C46 52, 26 66, 12 58" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Glowing 3D Pastel Smartphone gripped right in paws -->
+        <g transform="translate(0,50) rotate(-6)">
+          <rect x="-18" y="-26" width="36" height="52" rx="8" fill="#FFE2EC" stroke="#5A4032" stroke-width="3.6"/>
+          <rect x="-14" y="-21" width="28" height="40" rx="5" fill="url(#gPhoneScreen)" class="phone-glow"/>
+          <circle cx="0" cy="-2" r="5" fill="#FFF" opacity="0.85"/>
+          <circle cx="0" cy="22" r="2.2" fill="#5A4032"/>
+        </g>`;
+    } else if (pose === 'eat') {
+      arms = `
+        <path d="M-30 34 C-48 42, -46 66, -26 60" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M30 38 C46 28, 30 8, 12 2" fill="none" stroke="#5A4032" stroke-width="18" stroke-linecap="round"/>
+        <path d="M30 38 C46 28, 30 8, 12 2" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <line x1="16" y1="6" x2="2" y2="-4" stroke="#C48F65" stroke-width="4.5" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-5" rx="6" ry="4" fill="#FFF3D6" stroke="#5A4032" stroke-width="2"/>`;
+    } else if (pose === 'play') {
+      arms = `
+        <path d="M-30 36 C-44 50, -24 62, -14 54" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M30 36 C44 50, 24 62, 14 54" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <g transform="translate(0,52)">
+          <rect x="-24" y="-11" width="48" height="22" rx="11" fill="#D8F1FC" stroke="#5A4032" stroke-width="3.2"/>
+          <circle cx="-11" cy="0" r="4" fill="#5A4032"/><circle cx="10" cy="-3" r="2.6" fill="#FF94B5"/><circle cx="15" cy="3" r="2.6" fill="#FFE66D"/>
+        </g>`;
+    }
+
+    const eyes = isClosed
+      ? `<path d="M-36 -16 Q-26 -8 -16 -16" fill="none" stroke="#4E3629" stroke-width="4.5" stroke-linecap="round"/>
+         <path d="M16 -16 Q26 -8 36 -16" fill="none" stroke="#4E3629" stroke-width="4.5" stroke-linecap="round"/>`
+      : isHappy
+      ? `<path d="M-36 -14 Q-26 -26 -16 -14" fill="none" stroke="#4E3629" stroke-width="4.6" stroke-linecap="round"/>
+         <path d="M16 -14 Q26 -26 36 -14" fill="none" stroke="#4E3629" stroke-width="4.6" stroke-linecap="round"/>`
+      : `<ellipse cx="-26" cy="-16" rx="7" ry="8" fill="#4E3629"/>
+         <circle cx="-24" cy="-19" r="2.4" fill="#FFFFFF"/>
+         <line x1="-38" y1="-25" x2="-16" y2="-21" stroke="#5A4032" stroke-width="4.4" stroke-linecap="round"/>
+         <ellipse cx="26" cy="-16" rx="7" ry="8" fill="#4E3629"/>
+         <circle cx="28" cy="-19" r="2.4" fill="#FFFFFF"/>
+         <line x1="16" y1="-21" x2="38" y2="-25" stroke="#5A4032" stroke-width="4.4" stroke-linecap="round"/>`;
+
+    const mouth = isEat
+      ? `<ellipse cx="0" cy="7" rx="7" ry="8" fill="#E87A88" stroke="#5A4032" stroke-width="3"/>`
+      : isHappy
+      ? `<path d="M-10 4 Q0 15 10 4" fill="none" stroke="#5A4032" stroke-width="3.8" stroke-linecap="round"/>`
+      : `<path d="M-8 8 Q0 1 8 8" fill="none" stroke="#5A4032" stroke-width="3.8" stroke-linecap="round"/>`;
+
+    const cheekGlow = isPhone
+      ? `<ellipse cx="-32" cy="4" rx="14" ry="8" fill="rgba(255,180,220,0.45)"/><ellipse cx="32" cy="4" rx="14" ry="8" fill="rgba(160,225,255,0.45)"/>`
+      : (isHappy || state.pets.jjoo.love > 75)
+      ? `<ellipse cx="-34" cy="4" rx="11" ry="6" fill="#FFB8C9" opacity="0.52"/><ellipse cx="34" cy="4" rx="11" ry="6" fill="#FFB8C9" opacity="0.52"/>`
+      : '';
+
+    return `
+    <g class="pet-root ${isSel ? 'selected-jjoo' : ''}" data-pet="jjoo" transform="translate(${x},${y}) ${rot}">
+      <g class="${animCls}">
+        <!-- Ambient Occlusion Contact Shadow -->
+        <ellipse cx="0" cy="84" rx="46" ry="10" fill="#5A4032" opacity="0.18"/>
+        <!-- Large Fluffy White & Sky-Blue Tail -->
+        <g class="tail-wag">
+          <path d="M-24 62 C-72 72, -106 38, -96 4 C-88 -18, -58 -16, -42 12 C-32 30, -28 48, -24 62 Z" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M-42 12 C-58 -16, -88 -18, -96 4 C-102 24, -84 48, -62 56 C-56 38, -48 22, -42 12 Z" fill="#C5E4F7"/>
+          <path d="M-24 62 C-72 72, -106 38, -96 4 C-88 -18, -58 -16, -42 12 C-32 30, -28 48, -24 62 Z" fill="none" stroke="#5A4032" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+        <!-- Feet -->
+        <ellipse cx="-16" cy="78" rx="13" ry="9" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.2"/>
+        <ellipse cx="16" cy="78" rx="13" ry="9" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.2"/>
+        <!-- Chubby Pear Torso -->
+        <path d="M-32 28 C-40 52, -38 78, 0 80 C38 78, 40 52, 32 28 Z" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Wide Rounded Ears -->
+        <circle cx="-46" cy="-54" r="20" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5"/>
+        <circle cx="-46" cy="-54" r="11.5" fill="#BDE1F6"/>
+        <circle cx="46" cy="-54" r="20" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5"/>
+        <circle cx="46" cy="-54" r="11.5" fill="#BDE1F6"/>
+        <!-- Soft-3D Rounded Head -->
+        <path d="M-64 -18 C-64 -58, -32 -74, 0 -74 C32 -74, 64 -58, 64 -18 C64 20, 34 36, 0 36 C-34 36, -64 20, -64 -18 Z" fill="url(#gJJBody)" stroke="#5A4032" stroke-width="4.5"/>
+        <!-- Crisp top sunlight rim -->
+        <path d="M-40 -58 Q0 -71 40 -58" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+        <!-- Whiskers -->
+        <g stroke="#9ACCE8" stroke-width="3.2" stroke-linecap="round">
+          <line x1="-78" y1="-10" x2="-52" y2="-6"/><line x1="-76" y1="6" x2="-52" y2="2"/>
+          <line x1="52" y1="-6" x2="78" y2="-10"/><line x1="52" y1="2" x2="76" y2="6"/>
+        </g>
+        ${cheekGlow}
+        ${eyes}
+        <!-- Tiny pastel-blue oval nose -->
+        <ellipse cx="0" cy="-4" rx="5.2" ry="3.5" fill="#90CAE9"/>
+        <!-- Signature mole under RIGHT eye (viewer's right) -->
+        <circle cx="28" cy="6" r="2.6" fill="#4E3629"/>
+        ${mouth}
+        ${arms}
+        ${accessorySVG(state.pets.jjoo.acc)}
+      </g>
+    </g>`;
+  }
+
+  function renderStellnyangSVG(x, y, pose, isBed) {
+    const isSel = state.selected === 'stell';
+    const isSleep = pose === 'sleep';
+    const isHappy = pose === 'play' || pose === 'holdHands' || happyPulse.stell;
+    const isEat = pose === 'eat';
+    const isPhone = pose === 'phone';
+    const isClosed = isSleep || blinking.stell;
+    const rot = isBed ? 'rotate(10)' : '';
+    const animCls = isSleep ? 'pet-sleep-breath' : happyPulse.stell ? 'pet-happy-bounce' : isEat ? 'pet-chew' : 'pet-breath delay';
+
+    let arms = `
+      <path d="M-30 34 C-50 38, -50 64, -30 62" fill="#F4C8B8" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M30 34 C50 38, 50 64, 30 62" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>`;
+    if (pose === 'holdHands') {
+      arms = `
+        <path d="M-30 36 C-54 38, -76 42, -92 48" fill="none" stroke="#5A4032" stroke-width="20" stroke-linecap="round"/>
+        <path d="M-30 36 C-54 38, -76 42, -92 48" fill="none" stroke="#F4C8B8" stroke-width="12" stroke-linecap="round"/>
+        <path d="M30 34 C52 38, 52 64, 30 60" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>`;
+    } else if (pose === 'phone') {
+      arms = `
+        <path d="M-30 36 C-46 52, -26 66, -12 58" fill="#F4C8B8" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M30 36 C46 52, 26 66, 12 58" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <g transform="translate(0,50) rotate(6)">
+          <rect x="-18" y="-26" width="36" height="52" rx="8" fill="#FFF3A8" stroke="#5A4032" stroke-width="3.6"/>
+          <rect x="-14" y="-21" width="28" height="40" rx="5" fill="url(#gPhoneScreen)" class="phone-glow"/>
+          <circle cx="0" cy="-2" r="5" fill="#FF94B5" opacity="0.9"/>
+          <circle cx="0" cy="22" r="2.2" fill="#5A4032"/>
+        </g>`;
+    } else if (pose === 'eat') {
+      arms = `
+        <path d="M-30 38 C-46 28, -30 8, -12 2" fill="none" stroke="#5A4032" stroke-width="18" stroke-linecap="round"/>
+        <path d="M-30 38 C-46 28, -30 8, -12 2" fill="none" stroke="#F4C8B8" stroke-width="10" stroke-linecap="round"/>
+        <path d="M30 34 C48 42, 46 66, 26 60" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="-16" y1="6" x2="-2" y2="-4" stroke="#C48F65" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="0" cy="-5" r="5" fill="#FF94B5" stroke="#5A4032" stroke-width="2"/>`;
+    } else if (pose === 'play') {
+      arms = `
+        <path d="M-30 36 C-44 50, -24 62, -14 54" fill="#F4C8B8" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M30 36 C44 50, 24 62, 14 54" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5" stroke-linecap="round"/>
+        <g transform="translate(0,52)">
+          <rect x="-24" y="-11" width="48" height="22" rx="11" fill="#FFE2EC" stroke="#5A4032" stroke-width="3.2"/>
+          <circle cx="-11" cy="0" r="4" fill="#5A4032"/><circle cx="10" cy="-3" r="2.6" fill="#90CAE9"/><circle cx="15" cy="3" r="2.6" fill="#FFE66D"/>
+        </g>`;
+    }
+
+    const eyes = isClosed
+      ? `<path d="M-32 -12 Q-22 -4 -12 -12" fill="none" stroke="#4E3629" stroke-width="4.4" stroke-linecap="round"/>
+         <path d="M12 -12 Q22 -4 32 -12" fill="none" stroke="#4E3629" stroke-width="4.4" stroke-linecap="round"/>`
+      : isHappy
+      ? `<path d="M-32 -10 Q-22 -24 -12 -10" fill="none" stroke="#4E3629" stroke-width="4.6" stroke-linecap="round"/>
+         <path d="M12 -10 Q22 -24 32 -10" fill="none" stroke="#4E3629" stroke-width="4.6" stroke-linecap="round"/>`
+      : `<circle cx="-22" cy="-12" r="6.8" fill="#4E3629"/><circle cx="-20" cy="-15" r="2.2" fill="#FFFFFF"/>
+         <circle cx="22" cy="-12" r="6.8" fill="#4E3629"/><circle cx="24" cy="-15" r="2.2" fill="#FFFFFF"/>`;
+
+    const mouth = isEat || isHappy
+      ? `<path d="M-9 2 Q-4 8 0 2 Q4 8 9 2" fill="none" stroke="#5A4032" stroke-width="3.2" stroke-linecap="round"/>
+         <path d="M-8 4 C-8 18, 8 18, 8 4 Z" fill="#6D3B32" stroke="#5A4032" stroke-width="2.4"/>
+         <ellipse cx="0" cy="13" rx="4.5" ry="3" fill="#EC8E8E"/>`
+      : `<path d="M-8 4 Q-4 10 0 4 Q4 10 8 4" fill="none" stroke="#5A4032" stroke-width="3.4" stroke-linecap="round"/>`;
+
+    const cheekGlow = isPhone
+      ? `<ellipse cx="-32" cy="4" rx="14" ry="8" fill="rgba(255,215,150,0.45)"/><ellipse cx="32" cy="4" rx="14" ry="8" fill="rgba(255,160,210,0.45)"/>`
+      : `<ellipse cx="-32" cy="6" rx="10" ry="5.5" fill="#FF9EB5" opacity="0.45"/><ellipse cx="32" cy="6" rx="10" ry="5.5" fill="#FF9EB5" opacity="0.45"/>`;
+
+    return `
+    <g class="pet-root ${isSel ? 'selected-stell' : ''}" data-pet="stell" transform="translate(${x},${y}) ${rot}">
+      <g class="${animCls}">
+        <!-- Ambient Occlusion Shadow -->
+        <ellipse cx="0" cy="84" rx="44" ry="10" fill="#5A4032" opacity="0.18"/>
+        <!-- Short rounded peach-striped tail behind -->
+        <g class="tail-wag-r">
+          <path d="M24 62 C52 60, 62 42, 54 28 C48 18, 38 22, 40 34 C41 44, 34 52, 20 56" fill="#F4C8B8" stroke="#5A4032" stroke-width="4.2" stroke-linecap="round"/>
+        </g>
+        <!-- Calico Feet (left white, right peach) -->
+        <ellipse cx="-16" cy="78" rx="13" ry="9" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.2"/>
+        <ellipse cx="16" cy="78" rx="13" ry="9" fill="#F4C8B8" stroke="#5A4032" stroke-width="4.2"/>
+        <!-- Chubby cream body + peach 5-point star belly mark -->
+        <path d="M-30 30 C-38 52, -36 78, 0 80 C36 78, 38 52, 30 30 Z" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M0 44 L4 53 L14 54 L6.5 60 L9 69 L0 64 L-9 69 L-6.5 60 L-14 54 L-4 53 Z" fill="#F7D0BF"/>
+        <!-- Triangular Cat Ears peeking out behind star hood -->
+        <polygon points="-52,-38 -56,-76 -26,-56" fill="#F4C8B8" stroke="#5A4032" stroke-width="4.4" stroke-linejoin="round"/>
+        <polygon points="-48,-44 -50,-66 -33,-54" fill="#FFF2EC"/>
+        <polygon points="52,-38 56,-76 26,-56" fill="#FFFFFF" stroke="#5A4032" stroke-width="4.4" stroke-linejoin="round"/>
+        <polygon points="48,-44 50,-66 33,-54" fill="#F4C8B8"/>
+        <!-- Puffy Butter-Yellow 5-Point Star Hood -->
+        <path d="M0 -88 C14 -88, 22 -64, 34 -58 C48 -52, 78 -54, 84 -36 C89 -18, 62 -2, 62 12 C62 28, 66 46, 48 52 C32 58, 16 44, 0 44 C-16 44, -32 58, -48 52 C-66 46, -62 28, -62 12 C-62 -2, -89 -18, -84 -36 C-78 -54, -48 -52, -34 -58 C-22 -64, -14 -88, 0 -88 Z"
+              fill="url(#gStarHood)" stroke="#5A4032" stroke-width="4.6" stroke-linejoin="round"/>
+        <!-- Inner White Kitten Face + Calico Peach Patches -->
+        <path d="M-48 -10 C-48 -42, -26 -54, 0 -54 C26 -54, 48 -42, 48 -10 C48 20, 26 32, 0 32 C-26 32, -48 20, -48 -10 Z" fill="#FFFFFF" stroke="#5A4032" stroke-width="3.8"/>
+        <clipPath id="st-clip-${x}">
+          <path d="M-46 -10 C-46 -40, -25 -52, 0 -52 C25 -52, 46 -40, 46 -10 C46 18, 25 30, 0 30 C-25 30, -46 18, -46 -10 Z"/>
+        </clipPath>
+        <g clip-path="url(#st-clip-${x})">
+          <circle cx="-36" cy="-38" r="26" fill="#F4C8B8"/>
+          <circle cx="36" cy="12" r="23" fill="#F4C8B8"/>
+        </g>
+        <!-- Iconic Sky-Blue Double Eighth-Note Hairpin (♫) -->
+        <g class="note-bob" transform="translate(-32,-54)">
+          <path d="M0 10 L3 -8 L19 -13 L16 6" fill="none" stroke="#5A4032" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M0 10 L3 -8 L19 -13 L16 6" fill="none" stroke="#89CFF0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="-4" cy="11" rx="7" ry="5.5" transform="rotate(-18 -4 11)" fill="#89CFF0" stroke="#5A4032" stroke-width="3"/>
+          <ellipse cx="12" cy="6" rx="7" ry="5.5" transform="rotate(-18 12 6)" fill="#89CFF0" stroke="#5A4032" stroke-width="3"/>
+        </g>
+        <!-- Whiskers -->
+        <g stroke="#9ACCE8" stroke-width="3.2" stroke-linecap="round">
+          <line x1="-60" y1="-8" x2="-40" y2="-4"/><line x1="-58" y1="6" x2="-40" y2="2"/>
+          <line x1="40" y1="-4" x2="60" y2="-8"/><line x1="40" y1="2" x2="58" y2="6"/>
+        </g>
+        ${cheekGlow}
+        ${eyes}
+        <!-- Tiny pink nose -->
+        <ellipse cx="0" cy="-3" rx="4.2" ry="2.8" fill="#F2BAB4"/>
+        <!-- Signature mole inside bottom-right peach patch -->
+        <circle cx="30" cy="8" r="2.6" fill="#4E3629"/>
+        ${mouth}
+        ${arms}
+        ${accessorySVG(state.pets.stell.acc)}
+      </g>
+    </g>`;
+  }
+
+  function renderMiniAvatars() {
+    document.getElementById('ava-jjoo').innerHTML = `<svg viewBox="-72 -78 144 126"><circle cx="-46" cy="-54" r="18" fill="#FFF" stroke="#5A4032" stroke-width="6"/><circle cx="46" cy="-54" r="18" fill="#FFF" stroke="#5A4032" stroke-width="6"/><circle cx="-46" cy="-54" r="10" fill="#BDE1F6"/><circle cx="46" cy="-54" r="10" fill="#BDE1F6"/><ellipse cx="0" cy="-16" rx="60" ry="50" fill="#FFF" stroke="#5A4032" stroke-width="6"/><circle cx="-24" cy="-16" r="7" fill="#4E3629"/><circle cx="24" cy="-16" r="7" fill="#4E3629"/><ellipse cx="0" cy="-4" rx="5" ry="3.5" fill="#90CAE9"/><circle cx="26" cy="6" r="3" fill="#4E3629"/></svg>`;
+    document.getElementById('ava-stell').innerHTML = `<svg viewBox="-82 -88 164 140"><path d="M0 -84 C16 -84, 24 -60, 38 -54 C54 -48, 80 -50, 84 -32 C88 -12, 62 0, 62 14 C62 34, 48 52, 0 44 C-48 52, -62 34, -62 14 C-62 0, -88 -12, -84 -32 C-80 -50, -54 -48, -38 -54 C-24 -60, -16 -84, 0 -84 Z" fill="#FFF1A6" stroke="#5A4032" stroke-width="6"/><ellipse cx="0" cy="-10" rx="46" ry="40" fill="#FFF" stroke="#5A4032" stroke-width="5"/><circle cx="-20" cy="-10" r="6.5" fill="#4E3629"/><circle cx="20" cy="-10" r="6.5" fill="#4E3629"/><circle cx="28" cy="8" r="3" fill="#4E3629"/></svg>`;
+  }
+
+  /* =========================================================
+     HD 2.5D ROOM BACKGROUNDS & FOREGROUND Z-LAYERS (1280×720)
+  ========================================================= */
+  function buildLivingScene() {
+    const bg = `
+      <rect width="1280" height="495" fill="url(#gWallWarm)"/>
+      <rect y="495" width="1280" height="225" fill="url(#gFloorOak)"/>
+      <!-- Wooden floor plank seams -->
+      <g stroke="#B88B60" stroke-width="2" opacity="0.45">
+        <line x1="0" y1="540" x2="1280" y2="540"/><line x1="0" y1="595" x2="1280" y2="595"/><line x1="0" y1="658" x2="1280" y2="658"/>
+        <line x1="210" y1="495" x2="180" y2="720"/><line x1="560" y1="495" x2="540" y2="720"/><line x1="910" y1="495" x2="940" y2="720"/>
+      </g>
+      <line x1="0" y1="495" x2="1280" y2="495" stroke="#5A4032" stroke-width="5"/>
+      <!-- Shoji Sliding Door (back right) -->
+      <rect x="850" y="138" width="230" height="357" rx="8" fill="#EEDAC2" stroke="#5A4032" stroke-width="5"/>
+      <line x1="965" y1="138" x2="965" y2="495" stroke="#5A4032" stroke-width="4.5"/>
+      <rect x="866" y="158" width="84" height="190" fill="#FFFDF6" stroke="#A68262" stroke-width="3"/>
+      <rect x="980" y="158" width="84" height="190" fill="#FFFDF6" stroke="#A68262" stroke-width="3"/>
+      <!-- Sunlit Window (left) -->
+      <rect x="76" y="92" width="240" height="250" rx="22" fill="url(#gSkyDay)" stroke="#5A4032" stroke-width="5.5"/>
+      <ellipse cx="146" cy="162" rx="34" ry="15" fill="#FFF"/><ellipse cx="222" cy="212" rx="40" ry="16" fill="#FFF"/>
+      <line x1="196" y1="92" x2="196" y2="342" stroke="#5A4032" stroke-width="5"/>
+      <line x1="76" y1="216" x2="316" y2="216" stroke="#5A4032" stroke-width="5"/>
+      <!-- Framed Couple Polaroid -->
+      <rect x="498" y="114" width="166" height="130" rx="16" fill="#FFFDF8" stroke="#5A4032" stroke-width="4.5"/>
+      <path d="M581 206 C550 182, 538 164, 538 148 A22 22 0 0 1 581 140 A22 22 0 0 1 624 148 C624 164, 612 182, 581 206 Z" fill="#FF94B5" stroke="#5A4032" stroke-width="3.2"/>
+      <!-- Potted Plant -->
+      <rect x="58" y="424" width="76" height="82" rx="14" fill="#E39D7B" stroke="#5A4032" stroke-width="4.5"/>
+      <circle cx="76" cy="392" r="28" fill="#A5E0B5" stroke="#5A4032" stroke-width="4"/><circle cx="116" cy="398" r="24" fill="#8CD49F" stroke="#5A4032" stroke-width="4"/><circle cx="96" cy="364" r="26" fill="#B9E9C6" stroke="#5A4032" stroke-width="4"/>
+      <!-- Woven Rug -->
+      <ellipse cx="620" cy="616" rx="430" ry="74" fill="#EAE2FA" stroke="#5A4032" stroke-width="4.5"/>
+      <ellipse cx="620" cy="616" rx="368" ry="52" fill="#F5F0FC"/>
+      <!-- Plush 3D Cream Sectional Sofa -->
+      <rect x="306" y="346" width="568" height="148" rx="42" fill="url(#gSofa)" stroke="#5A4032" stroke-width="5.5"/>
+      <rect x="274" y="416" width="632" height="118" rx="34" fill="url(#gSofa)" stroke="#5A4032" stroke-width="5.5"/>
+      <!-- Throw Pillows -->
+      <rect x="320" y="394" width="84" height="62" rx="20" transform="rotate(-12 362 425)" fill="#D8F1FC" stroke="#5A4032" stroke-width="4"/>
+      <rect x="780" y="394" width="84" height="62" rx="20" transform="rotate(12 822 425)" fill="#FFF1A6" stroke="#5A4032" stroke-width="4"/>
+      <!-- Smart TV Cabinet (right) -->
+      <rect x="980" y="468" width="248" height="112" rx="18" fill="url(#gWood)" stroke="#5A4032" stroke-width="5"/>
+      <rect x="996" y="290" width="216" height="162" rx="20" fill="#5A4032" stroke="#432E23" stroke-width="5"/>
+      <rect x="1012" y="306" width="184" height="130" rx="12" fill="${(state.pets.jjoo.activity==='play'||state.pets.stell.activity==='play') ? '#32406A' : '#3C4663'}"/>
+      ${(state.pets.jjoo.activity==='play'||state.pets.stell.activity==='play')
+        ? `<g class="phone-glow"><rect x="1038" y="330" width="44" height="44" rx="8" fill="#FF94B5"/><circle cx="1136" cy="368" r="24" fill="#FFF1A6"/><rect x="1062" y="392" width="84" height="14" rx="7" fill="#90CAE9"/></g>`
+        : `<text x="1104" y="380" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="26" font-weight="700" fill="#FFF1A6">COZY TV</text>`}
+    `;
+
+    // Foreground: Oak Coffee Table + Remote + Fruit Plate + Cake + Interactive Floor Toys
+    const fg = `
+      <!-- Oak Coffee Table -->
+      <rect x="444" y="592" width="26" height="92" rx="8" fill="#BD8B5E" stroke="#5A4032" stroke-width="4.5"/>
+      <rect x="752" y="592" width="26" height="92" rx="8" fill="#BD8B5E" stroke="#5A4032" stroke-width="4.5"/>
+      <rect x="386" y="556" width="450" height="44" rx="16" fill="url(#gWood)" stroke="#5A4032" stroke-width="5"/>
+      <!-- Dark TV Remote -->
+      <rect x="424" y="562" width="76" height="22" rx="8" fill="#4A4448" stroke="#2D282C" stroke-width="3"/>
+      <circle cx="442" cy="573" r="3" fill="#FF6B8B"/><circle cx="458" cy="573" r="3" fill="#FFE66D"/><circle cx="478" cy="573" r="4" fill="#90CAE9"/>
+      <!-- White Fruit Plate (strawberries + orange) -->
+      <ellipse cx="590" cy="566" rx="56" ry="14" fill="#FFFDF8" stroke="#5A4032" stroke-width="3.5"/>
+      <circle cx="570" cy="558" r="10" fill="#FF6B8B" stroke="#5A4032" stroke-width="2.2"/>
+      <circle cx="592" cy="556" r="11" fill="#FFA94D" stroke="#5A4032" stroke-width="2.2"/>
+      <circle cx="614" cy="559" r="9" fill="#FF6B8B" stroke="#5A4032" stroke-width="2.2"/>
+      <!-- Strawberry Cake Slice + Milk Mug -->
+      <path d="M680 568 L718 548 L724 568 Z" fill="#FFF3D6" stroke="#5A4032" stroke-width="3"/>
+      <circle cx="712" cy="547" r="6" fill="#FF6B8B" stroke="#5A4032" stroke-width="2"/>
+      <rect x="760" y="544" width="28" height="28" rx="6" fill="#D8F1FC" stroke="#5A4032" stroke-width="3"/>
+      <!-- Interactive Floor Props (Ball & Yarn) -->
+      <g id="prop-ball" transform="translate(226,612)" style="cursor:pointer;">
+        <circle r="30" fill="#90CAE9" stroke="#5A4032" stroke-width="4.5"/>
+        <path d="M-26 0 Q0 -20 26 0" fill="none" stroke="#FFF1A6" stroke-width="6"/>
+        <circle r="8" fill="#FF94B5" stroke="#5A4032" stroke-width="2.8"/>
+      </g>
+      <g id="prop-yarn" transform="translate(946,618)" style="cursor:pointer;">
+        <circle r="28" fill="#F4C8B8" stroke="#5A4032" stroke-width="4.5"/>
+        <path d="M-20 -6 Q0 10 22 -8 M-22 8 Q0 20 20 6" fill="none" stroke="#FFF1A6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 22 Q42 36 52 24" fill="none" stroke="#5A4032" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    `;
+
+    const light = `
+      <polygon points="100,92 316,92 640,720 280,720" fill="url(#gSunbeam)" pointer-events="none"/>
+      <circle class="dust-mote" cx="220" cy="240" r="4" fill="#FFFDF0"/>
+      <circle class="dust-mote" cx="310" cy="360" r="3.5" fill="#FFFDF0" style="animation-delay:-2s"/>
+      <circle class="dust-mote" cx="420" cy="480" r="4.5" fill="#FFFDF0" style="animation-delay:-4s"/>
+    `;
+    return { bg, fg, light };
+  }
+
+  function buildKitchenScene() {
+    const bg = `
+      <rect width="1280" height="495" fill="#F7F8EB"/>
+      <!-- Glossy Subway Tile Backsplash -->
+      <g stroke="#DFE3CA" stroke-width="2.5">
+        <line x1="290" y1="260" x2="1240" y2="260"/><line x1="290" y1="315" x2="1240" y2="315"/><line x1="290" y1="370" x2="1240" y2="370"/>
+        <line x1="460" y1="210" x2="460" y2="430"/><line x1="650" y1="210" x2="650" y2="430"/><line x1="840" y1="210" x2="840" y2="430"/><line x1="1030" y1="210" x2="1030" y2="430"/>
+      </g>
+      <!-- Checkered Ceramic Floor -->
+      <rect y="495" width="1280" height="225" fill="#FFFDF8"/>
+      <g fill="#F4ECC8" opacity="0.72">
+        <rect x="0" y="495" width="160" height="75"/><rect x="320" y="495" width="160" height="75"/><rect x="640" y="495" width="160" height="75"/><rect x="960" y="495" width="160" height="75"/>
+        <rect x="160" y="570" width="160" height="75"/><rect x="480" y="570" width="160" height="75"/><rect x="800" y="570" width="160" height="75"/><rect x="1120" y="570" width="160" height="75"/>
+      </g>
+      <line x1="0" y1="495" x2="1280" y2="495" stroke="#5A4032" stroke-width="5"/>
+      <!-- Retro Pastel-Blue 3D Refrigerator (NO text label!) -->
+      <g id="prop-fridge" style="cursor:pointer;">
+        <rect x="64" y="150" width="218" height="360" rx="36" fill="url(#gFridge)" stroke="#5A4032" stroke-width="5.5"/>
+        <path d="M90 184 Q120 168 180 168" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+        <line x1="64" y1="296" x2="282" y2="296" stroke="#5A4032" stroke-width="5"/>
+        <!-- Chrome curved handles -->
+        <rect x="242" y="210" width="12" height="58" rx="6" fill="#FFFFFF" stroke="#5A4032" stroke-width="3"/>
+        <rect x="242" y="338" width="12" height="78" rx="6" fill="#FFFFFF" stroke="#5A4032" stroke-width="3"/>
+        <!-- Cute Strawberry & Star Magnets -->
+        <circle cx="136" cy="218" r="10" fill="#FF6B8B" stroke="#5A4032" stroke-width="2.5"/>
+        <circle cx="164" cy="242" r="9" fill="#FFF1A6" stroke="#5A4032" stroke-width="2.5"/>
+        <rect x="118" y="346" width="44" height="52" rx="6" fill="#FFFDF8" stroke="#5A4032" stroke-width="2.5"/>
+      </g>
+      <!-- Upper Shaker Cabinets with Frosted Glass -->
+      <rect x="360" y="76" width="290" height="118" rx="16" fill="#E8D7C5" stroke="#5A4032" stroke-width="5"/>
+      <rect x="380" y="96" width="116" height="78" rx="10" fill="#FFFDF8" opacity="0.82" stroke="#5A4032" stroke-width="3.5"/>
+      <rect x="514" y="96" width="116" height="78" rx="10" fill="#FFFDF8" opacity="0.82" stroke="#5A4032" stroke-width="3.5"/>
+      <!-- Spice Shelf & Utensils -->
+      <rect x="708" y="168" width="240" height="18" rx="7" fill="url(#gWood)" stroke="#5A4032" stroke-width="4"/>
+      <circle cx="762" cy="144" r="22" fill="#FFF" stroke="#5A4032" stroke-width="3.2"/>
+      <rect x="808" y="130" width="32" height="38" rx="6" fill="#D8F1FC" stroke="#5A4032" stroke-width="3.2"/>
+      <rect x="858" y="130" width="32" height="38" rx="6" fill="#FFF1A6" stroke="#5A4032" stroke-width="3.2"/>
+      <!-- Sunlit Kitchen Window -->
+      <rect x="1008" y="86" width="204" height="162" rx="22" fill="url(#gSkyDay)" stroke="#5A4032" stroke-width="5"/>
+      <line x1="1110" y1="86" x2="1110" y2="248" stroke="#5A4032" stroke-width="4.5"/>
+      <!-- Wooden Dining Chair Backs (BEHIND pets!) -->
+      <rect x="424" y="394" width="150" height="160" rx="26" fill="url(#gWood)" stroke="#5A4032" stroke-width="5"/>
+      <rect x="706" y="394" width="150" height="160" rx="26" fill="url(#gWood)" stroke="#5A4032" stroke-width="5"/>
+    `;
+
+    // Foreground: Oak Dining Table surface + Linen Runner + Ceramic Plates + Served Foods!
+    const jjFood = state.pets.jjoo.food ? FOODS.find(f => f.id === state.pets.jjoo.food) : null;
+    const stFood = state.pets.stell.food ? FOODS.find(f => f.id === state.pets.stell.food) : null;
+
+    const fg = `
+      <rect x="380" y="544" width="34" height="142" rx="10" fill="#BA8A5E" stroke="#5A4032" stroke-width="4.5"/>
+      <rect x="866" y="544" width="34" height="142" rx="10" fill="#BA8A5E" stroke="#5A4032" stroke-width="4.5"/>
+      <rect x="320" y="492" width="640" height="58" rx="20" fill="url(#gWood)" stroke="#5A4032" stroke-width="5.5"/>
+      <!-- Linen Table Runner -->
+      <rect x="576" y="492" width="128" height="58" fill="#FAD8D2" stroke="#5A4032" stroke-width="3.5"/>
+      <!-- Vase with Flower -->
+      <rect x="622" y="458" width="36" height="44" rx="10" fill="#D8F1FC" stroke="#5A4032" stroke-width="3"/>
+      <circle cx="640" cy="442" r="14" fill="#FF94B5" stroke="#5A4032" stroke-width="2.5"/><circle cx="640" cy="442" r="5" fill="#FFF1A6"/>
+      <!-- Two Ceramic Plates -->
+      <ellipse cx="498" cy="512" rx="64" ry="15" fill="#FFFDF8" stroke="#5A4032" stroke-width="3.8"/>
+      <ellipse cx="782" cy="512" rx="64" ry="15" fill="#FFFDF8" stroke="#5A4032" stroke-width="3.8"/>
+      <!-- Milk Glasses -->
+      <rect x="412" y="476" width="24" height="36" rx="5" fill="#FFF" stroke="#5A4032" stroke-width="2.8"/>
+      <rect x="844" y="476" width="24" height="36" rx="5" fill="#FFF" stroke="#5A4032" stroke-width="2.8"/>
+      ${jjFood ? `<text x="498" y="514" text-anchor="middle" font-size="42">${jjFood.emoji}</text>` : ''}
+      ${stFood ? `<text x="782" y="514" text-anchor="middle" font-size="42">${stFood.emoji}</text>` : ''}
+    `;
+    return { bg, fg, light: '' };
+  }
+
+  function buildBathScene() {
+    const bg = `
+      <rect width="1280" height="495" fill="url(#gTileBath)"/>
+      <g stroke="#B8E0EE" stroke-width="2.5">
+        <line x1="0" y1="110" x2="1280" y2="110"/><line x1="0" y1="220" x2="1280" y2="220"/><line x1="0" y1="330" x2="1280" y2="330"/><line x1="0" y1="440" x2="1280" y2="440"/>
+        <line x1="210" y1="0" x2="210" y2="495"/><line x1="420" y1="0" x2="420" y2="495"/><line x1="640" y1="0" x2="640" y2="495"/><line x1="860" y1="0" x2="860" y2="495"/><line x1="1070" y1="0" x2="1070" y2="495"/>
+      </g>
+      <rect y="495" width="1280" height="225" fill="#CBEAF5"/>
+      <line x1="0" y1="495" x2="1280" y2="495" stroke="#5A4032" stroke-width="5"/>
+      <!-- Glowing Backlit Vanity Mirror -->
+      <circle cx="520" cy="186" r="96" fill="rgba(255,255,255,0.6)" stroke="#5A4032" stroke-width="5"/>
+      <circle cx="520" cy="186" r="80" fill="#DDF3FC"/>
+      <!-- LEFT ZONE: 3D Porcelain Toilet -->
+      <g id="prop-toilet" style="cursor:pointer;">
+        <rect x="176" y="308" width="164" height="136" rx="22" fill="#FFFFFF" stroke="#5A4032" stroke-width="5"/>
+        <rect x="336" y="346" width="24" height="12" rx="6" fill="#C4E2F0" stroke="#5A4032" stroke-width="3"/>
+        <ellipse cx="258" cy="494" rx="102" ry="38" fill="#FFFFFF" stroke="#5A4032" stroke-width="5"/>
+        <path d="M170 498 Q178 594 258 598 Q338 594 346 498 Z" fill="#FFFFFF" stroke="#5A4032" stroke-width="5"/>
+        <rect x="214" y="596" width="88" height="26" rx="10" fill="#EFF7FB" stroke="#5A4032" stroke-width="4.5"/>
+      </g>
+      <!-- RIGHT ZONE: Bathtub back & chrome swan faucet -->
+      <path d="M1080 280 V180 Q1080 140 1022 140" fill="none" stroke="#5A4032" stroke-width="10" stroke-linecap="round"/>
+      <rect x="990" y="130" width="46" height="22" rx="8" fill="#CBE9F7" stroke="#5A4032" stroke-width="4"/>
+      <ellipse cx="836" cy="472" rx="290" ry="52" fill="#FFFFFF" stroke="#5A4032" stroke-width="5.5"/>
+      <ellipse cx="836" cy="474" rx="260" ry="34" fill="#9FDFF9"/>
+      <!-- Bathmat -->
+      <rect x="640" y="612" width="390" height="58" rx="28" fill="#FAD8D2" stroke="#5A4032" stroke-width="4.5"/>
+    `;
+
+    // Foreground: Translucent Aqua Water + Rubber Ducky + Front Porcelain Tub Lip
+    const fg = `
+      <!-- Translucent Shimmering Water Layer -->
+      <ellipse class="water-shimmer" cx="836" cy="484" rx="258" ry="30" fill="url(#gWater)"/>
+      <!-- Bobbing Yellow Rubber Ducky -->
+      <g transform="translate(1018,452)">
+        <ellipse cx="18" cy="22" rx="18" ry="13" fill="#FFE66D" stroke="#5A4032" stroke-width="3.2"/>
+        <circle cx="13" cy="10" r="10.5" fill="#FFE66D" stroke="#5A4032" stroke-width="3.2"/>
+        <circle cx="10" cy="8" r="1.8" fill="#4E3629"/>
+        <polygon points="0,11 7,14 7,8" fill="#FF9B54" stroke="#5A4032" stroke-width="1.5"/>
+      </g>
+      <!-- Front Porcelain Bathtub Lip & Feet -->
+      <path d="M546 476 C546 610, 616 626, 836 626 C1056 626, 1126 610, 1126 476 L1096 476 C1096 504, 576 504, 576 476 Z" fill="#FFFFFF" stroke="#5A4032" stroke-width="5.5"/>
+      <!-- Foam Bubbles on Tub Rim -->
+      <g fill="#FFFFFF" stroke="#C0E7F7" stroke-width="3">
+        <circle cx="604" cy="478" r="22"/><circle cx="654" cy="484" r="26"/><circle cx="716" cy="478" r="20"/>
+        <circle cx="808" cy="486" r="24"/><circle cx="888" cy="478" r="25"/><circle cx="964" cy="484" r="22"/>
+      </g>
+    `;
+    return { bg, fg, light: '' };
+  }
+
+  function buildBedroomScene() {
+    const bg = `
+      <rect width="1280" height="495" fill="${state.lampOn ? '#F2ECFC' : '#353159'}"/>
+      <rect y="495" width="1280" height="225" fill="${state.lampOn ? '#E3D5F4' : '#2C284B'}"/>
+      <line x1="0" y1="495" x2="1280" y2="495" stroke="#5A4032" stroke-width="5"/>
+      <!-- Window -->
+      <rect x="118" y="96" width="236" height="224" rx="28" fill="${state.lampOn ? 'url(#gSkyDay)' : 'url(#gSkyNight)'}" stroke="#5A4032" stroke-width="5.5"/>
+      ${state.lampOn
+        ? `<ellipse cx="192" cy="176" rx="34" ry="14" fill="#FFF"/><ellipse cx="272" cy="226" rx="36" ry="15" fill="#FFF"/>`
+        : `<circle cx="268" cy="168" r="30" fill="#FFF1A6"/><circle cx="282" cy="160" r="26" fill="#2A3364"/><circle cx="172" cy="154" r="4" fill="#FFF"/><circle cx="210" cy="240" r="3" fill="#FFF"/>`}
+      <!-- Wall Garland Bunting -->
+      <path d="M400 72 Q640 144 880 72" fill="none" stroke="#5A4032" stroke-width="3.5"/>
+      <polygon points="480,92 508,98 490,130" fill="#FAD8D2" stroke="#5A4032" stroke-width="2.5"/>
+      <polygon points="560,104 590,106 574,140" fill="#FFF1A6" stroke="#5A4032" stroke-width="2.5"/>
+      <polygon points="690,106 720,104 706,140" fill="#D8F1FC" stroke="#5A4032" stroke-width="2.5"/>
+      <polygon points="772,98 800,92 790,130" fill="#EAE2FA" stroke="#5A4032" stroke-width="2.5"/>
+      <!-- Scalloped Shared Double Bed Headboard -->
+      <rect x="348" y="302" width="584" height="208" rx="46" fill="#E3BA94" stroke="#5A4032" stroke-width="5.5"/>
+      <rect x="368" y="424" width="544" height="196" rx="32" fill="#FFFFFF" stroke="#5A4032" stroke-width="5.5"/>
+      <!-- Two Fluffy Angled Pillows -->
+      <rect x="404" y="388" width="212" height="84" rx="28" fill="#D8F1FC" stroke="#5A4032" stroke-width="4.5"/>
+      <rect x="664" y="388" width="212" height="84" rx="28" fill="#FFF1A6" stroke="#5A4032" stroke-width="4.5"/>
+      <!-- Nightstand + Clickable Glowing Mushroom Lamp -->
+      <g id="prop-lamp" style="cursor:pointer;">
+        <rect x="974" y="446" width="144" height="124" rx="20" fill="url(#gWood)" stroke="#5A4032" stroke-width="5"/>
+        <rect x="1032" y="396" width="28" height="50" rx="8" fill="#FFF2E0" stroke="#5A4032" stroke-width="4"/>
+        <path d="M986 398 C986 334, 1106 334, 1106 398 Z" fill="${state.lampOn ? '#FFE27D' : '#B9B4CC'}" stroke="#5A4032" stroke-width="4.5"/>
+      </g>
+    `;
+
+    // Foreground: Quilted Pastel Comforter / Duvet covering pets' chests & bodies!
+    const fg = `
+      <path d="M366 490 Q640 462 914 490 V606 Q914 636 882 636 H398 Q366 636 366 606 Z" fill="url(#gDuvet)" stroke="#5A4032" stroke-width="5.5"/>
+      <!-- Folded Plush Top Cuff -->
+      <path d="M366 490 Q640 462 914 490 L914 522 Q640 494 366 522 Z" fill="#FFFDF8" stroke="#5A4032" stroke-width="4.5"/>
+      <path d="M490 520 V634 M640 508 V634 M790 520 V634" stroke="#5A4032" stroke-width="2.5" opacity="0.18"/>
+    `;
+
+    const light = state.lampOn
+      ? `<circle cx="1046" cy="376" r="240" fill="url(#gLampGlow)" pointer-events="none"/>`
+      : `<rect width="1280" height="720" fill="rgba(22,24,58,0.42)" pointer-events="none"/><circle cx="1046" cy="376" r="210" fill="url(#gLampGlow)" pointer-events="none"/>`;
+    return { bg, fg, light };
+  }
+
+  function buildOutingScene(id) {
+    const o = OUTINGS.find(x => x.id === id) || OUTINGS[0];
+    const bg = `
+      <defs><linearGradient id="gOut" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${o.skyA}"/><stop offset="100%" stop-color="${o.skyB}"/></linearGradient></defs>
+      <rect width="1280" height="495" fill="url(#gOut)"/>
+      <path d="M0 468 Q320 412 640 466 T1280 456 V720 H0 Z" fill="${o.hill}" stroke="#5A4032" stroke-width="5.5"/>
+      <ellipse cx="640" cy="616" rx="340" ry="62" fill="#FFE6EF" stroke="#5A4032" stroke-width="5"/>
+      <text x="200" y="340" font-size="112">${o.emoji}</text>
+      <text x="950" y="330" font-size="112">${o.emoji}</text>
+      <circle class="dust-mote" cx="380" cy="220" r="6" fill="#FFF" opacity="0.8"/>
+      <circle class="dust-mote" cx="880" cy="200" r="5" fill="#FFF" opacity="0.8" style="animation-delay:-2.5s"/>
+    `;
+    return { bg, fg: '', light: '' };
+  }
+
+  /* =========================================================
+     MASTER RENDER ENGINE
+  ========================================================= */
+  let soapMode = false;
+  let shopTab = 'food';
+  let dressTarget = 'jjoo';
+
+  function renderBars(id) {
+    const p = state.pets[id];
+    const items = [
+      { k: 'full',   ic: id === 'jjoo' ? ICON_STRAWBERRY : ICON_CAKE, c: '#FF9B85' },
+      { k: 'fun',    ic: id === 'jjoo' ? ICON_BALL : ICON_YARN,       c: '#FFD166' },
+      { k: 'clean',  ic: ICON_CLEAN,                                  c: '#79C7F2' },
+      { k: 'energy', ic: ICON_ENERGY,                                 c: '#B59CF7' },
+      { k: 'love',   ic: ICON_LOVE,                                   c: '#FF85B3' }
+    ];
+    document.getElementById('bars-' + id).innerHTML = items.map(it => {
+      const v = Math.round(p[it.k]);
+      return `<div class="mini-stat ${v < 30 ? 'low' : ''}" title="${it.k}: ${v}/100">
+        ${it.ic}
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${v}%;background:${it.c};"></div></div>
+      </div>`;
+    }).join('');
+    const chip = document.getElementById('chip-' + id);
+    const label = p.activity === 'sleep' ? '💤 Bed' : p.room.charAt(0).toUpperCase() + p.room.slice(1);
+    chip.textContent = label;
+    chip.classList.toggle('sleeping', p.activity === 'sleep');
+  }
+
+  function render() {
+    document.getElementById('app').className = 'cam-' + state.camera;
+    document.getElementById('card-jjoo').classList.toggle('selected', state.selected === 'jjoo');
+    document.getElementById('card-stell').classList.toggle('selected', state.selected === 'stell');
+    renderBars('jjoo');
+    renderBars('stell');
+
+    // Economy HUD
+    document.getElementById('txt-lvl').textContent = `Lv.${state.level}`;
+    const need = xpNeeded(state.level);
+    document.getElementById('xp-fill').style.width = Math.min(100, (state.xp / need) * 100) + '%';
+    document.getElementById('pill-lvl').title = `XP: ${state.xp} / ${need}`;
+    document.getElementById('txt-coins').textContent = Math.floor(state.coins);
+    document.getElementById('txt-hearts').textContent = Math.floor(state.hearts);
+    document.getElementById('btn-mute').textContent = state.muted ? '🔇 OFF' : '🔊 ON';
+
+    // Dock highlight
+    document.querySelectorAll('.dock-btn[data-room]').forEach(b => b.classList.toggle('active', b.dataset.room === state.camera));
+
+    // Scene Layers
+    let scene;
+    if (state.camera === 'living') scene = buildLivingScene();
+    else if (state.camera === 'kitchen') scene = buildKitchenScene();
+    else if (state.camera === 'bath') scene = buildBathScene();
+    else if (state.camera === 'bedroom') scene = buildBedroomScene();
+    else scene = buildOutingScene(state.activeOuting);
+
+    document.getElementById('layer-bg').innerHTML = scene.bg;
+    document.getElementById('layer-fg').innerHTML = scene.fg;
+    document.getElementById('layer-lighting').innerHTML = scene.light;
+
+    // Outing Banner
+    const ob = document.getElementById('outing-badge');
+    if (state.camera === 'outing') {
+      const o = OUTINGS.find(x => x.id === state.activeOuting) || OUTINGS[0];
+      document.getElementById('outing-title').textContent = `${o.emoji} ${o.name}`;
+      ob.classList.add('show');
+    } else ob.classList.remove('show');
+
+    // Pets inside current room (STRICT 1:1 EQUAL SCALE — NO ZOOM!)
+    const present = petsInRoom(state.camera);
+    let petsSVG = '';
+    const coords = {
+      living:  { jjoo: [548, 396], stell: [732, 396] },
+      kitchen: { jjoo: [498, 434], stell: [782, 434] },
+      bath:    { jjoo: [740, 422], stell: [926, 422] },
+      bedroom: { jjoo: [510, 436], stell: [770, 436] },
+      outing:  { jjoo: [548, 520], stell: [732, 520] }
+    };
+    const bothHere = present.length === 2;
+    present.forEach(id => {
+      let [x, y] = coords[state.camera][id];
+      const p = state.pets[id];
+      if (state.camera === 'bath' && p.activity === 'toilet') { x = 258; y = 414; }
+      const isBed = state.camera === 'bedroom';
+      const pose = (p.activity === 'holdHands' && !bothHere) ? 'idle' : p.activity;
+      petsSVG += id === 'jjoo' ? renderJjoojebiSVG(x, y, pose, isBed) : renderStellnyangSVG(x, y, pose, isBed);
+    });
+    document.getElementById('layer-pets').innerHTML = petsSVG;
+
+    // Empty Room quick call overlay
+    const emptyEl = document.getElementById('empty-room-overlay');
+    if (present.length === 0 && state.camera !== 'outing') {
+      document.getElementById('empty-room-title').textContent = `No one is in the ${state.camera.charAt(0).toUpperCase() + state.camera.slice(1)} right now`;
+      emptyEl.classList.add('show');
+    } else emptyEl.classList.remove('show');
+
+    // Bind in-scene interactive props
+    const ball = document.getElementById('prop-ball');
+    if (ball) ball.onclick = () => { playToy('jjoo', 'ball'); };
+    const yarn = document.getElementById('prop-yarn');
+    if (yarn) yarn.onclick = () => { playToy('stell', 'yarn'); };
+    const fridge = document.getElementById('prop-fridge');
+    if (fridge) fridge.onclick = () => openShop('food');
+    const toilet = document.getElementById('prop-toilet');
+    if (toilet) toilet.onclick = doToilet;
+    const lamp = document.getElementById('prop-lamp');
+    if (lamp) lamp.onclick = toggleLamp;
+
+    renderTray();
+    attachPetGestures();
+  }
+
+  function renderTray() {
+    const tray = document.getElementById('action-tray');
+    const selLabel = state.selected === 'jjoo' ? 'Jjoojebi' : state.selected === 'stell' ? 'Stellnyang' : 'Both';
+    let html = `<span class="act-btn" style="background:#FFF8E0;cursor:default;">Target: <b>${selLabel}</b></span>`;
+
+    if (state.camera === 'living') {
+      html += `
+        <button class="act-btn pink" id="a-hold">🤝 Hold Hands</button>
+        <button class="act-btn" id="a-chat">💬 Sweet Chat</button>
+        <button class="act-btn sky" id="a-phone">📱 Play Phone</button>
+        <button class="act-btn" id="a-tv">🎮 Play TV</button>
+        <button class="act-btn" id="a-ball">⚽ Ball</button>
+        <button class="act-btn" id="a-yarn">🧶 Yarn</button>
+        <button class="act-btn pink" id="a-mg">⭐ Mini-Game</button>
+      `;
+    } else if (state.camera === 'kitchen') {
+      FOODS.forEach(f => {
+        html += `<button class="act-btn" data-buyserve="${f.id}">${f.emoji} ${f.name} <span class="badge">🪙${f.cost}</span></button>`;
+      });
+    } else if (state.camera === 'bath') {
+      html += `
+        <button class="act-btn" id="a-toilet">🚽 Toilet</button>
+        <button class="act-btn ${soapMode ? 'active' : ''}" id="a-soap">🧽 Soap Sponge</button>
+        <button class="act-btn sky" id="a-rinse">🚿 Rinse Clean</button>
+      `;
+    } else if (state.camera === 'bedroom') {
+      html += `
+        <button class="act-btn pink" id="a-sleep">💤 Sleep / Wake</button>
+        <button class="act-btn" id="a-lamp">${state.lampOn ? '🌙 Lamp OFF' : '💡 Lamp ON'}</button>
+      `;
+    } else {
+      html += `
+        <button class="act-btn pink" id="a-chat">💬 Couple Chat</button>
+        <button class="act-btn" id="a-outings">🗺️ Change Outing</button>
+      `;
+    }
+    tray.innerHTML = html;
+
+    const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+    bind('a-hold', bringBothTogether);
+    bind('a-chat', triggerCoupleChat);
+    bind('a-phone', () => {
+      const targets = targetInView();
+      if (!targets.length) { toast('Call a pet to Living first!'); return; }
+      targets.forEach(id => { state.pets[id].activity = 'phone'; state.pets[id].fun = clamp(state.pets[id].fun + 14); say(id, 'Tap tap! Best game ever! 📱'); petVoice(id); });
+      state.hearts += 3; addXp(10); sfx('click'); saveState(); render();
+    });
+    bind('a-tv', () => {
+      const targets = targetInView();
+      if (!targets.length) { toast('Call a pet to Living first!'); return; }
+      targets.forEach(id => { state.pets[id].activity = 'play'; state.pets[id].fun = clamp(state.pets[id].fun + 16); say(id, 'Co-op TV time! 🎮'); petVoice(id); });
+      state.hearts += 4; addXp(12); sfx('coin'); saveState(); render();
+    });
+    bind('a-ball', () => playToy('jjoo', 'ball'));
+    bind('a-yarn', () => playToy('stell', 'yarn'));
+    bind('a-mg', startMiniGame);
+    tray.querySelectorAll('[data-buyserve]').forEach(btn => btn.onclick = () => buyAndServeFood(btn.dataset.buyserve));
+    bind('a-toilet', doToilet);
+    bind('a-soap', () => { soapMode = !soapMode; sfx('click'); toast(soapMode ? 'Drag over pets in tub to scrub bubbles! 🧽' : 'Soap put away'); renderTray(); });
+    bind('a-rinse', doRinse);
+    bind('a-sleep', () => {
+      const targets = targetInView();
+      if (!targets.length) { toast('Call a pet to Bedroom first!'); return; }
+      const willSleep = targets.some(id => state.pets[id].activity !== 'sleep');
+      targets.forEach(id => { state.pets[id].activity = willSleep ? 'sleep' : 'idle'; });
+      toast(willSleep ? 'Sweet dreams! Energy restoring 💤' : 'Good morning! ☀️');
+      sfx('click'); saveState(); render();
+    });
+    bind('a-lamp', toggleLamp);
+    bind('a-outings', openOutingsModal);
+  }
+
+  function playToy(id, toy) {
+    if (state.pets[id].room !== state.camera) { toast(`${id==='jjoo'?'Jjoojebi':'Stellnyang'} isn't here!`); return; }
+    state.pets[id].fun = clamp(state.pets[id].fun + 16);
+    state.pets[id].love = clamp(state.pets[id].love + 4);
+    happyPulse[id] = true; setTimeout(() => { happyPulse[id] = false; render(); }, 950);
+    state.hearts += 3; addXp(10); petVoice(id); sfx('heart');
+    say(id, toy === 'ball' ? 'Catch my pass! ⚽' : 'Fluffy yarn! Mew~ 🧶');
+    particle(toy === 'ball' ? '⚽' : '🧶', id === 'jjoo' ? 40 : 60, 48);
+    saveState(); render();
+  }
+
+  function buyAndServeFood(foodId) {
+    const f = FOODS.find(x => x.id === foodId);
+    const targets = targetInView();
+    if (!targets.length) { toast('Call a pet to Kitchen first!'); return; }
+    const totalCost = f.cost * targets.length;
+    if (state.coins < totalCost) { toast(`Need ${totalCost} 🪙! Play Mini-Game ⭐`); return; }
+    state.coins -= totalCost;
+    targets.forEach(id => {
+      const p = state.pets[id];
+      p.food = f.id; p.activity = 'eat';
+      p.full = clamp(p.full + f.full);
+      p.fun = clamp(p.fun + f.fun);
+      if (f.fav === id) { p.love = clamp(p.love + 8); state.hearts += 4; }
+      state.hearts += 3; addXp(12);
+      say(id, f.fav === id ? `My favorite! ${f.name}! ${f.emoji}` : `Yum! ${f.emoji}`);
+      setTimeout(() => { p.food = null; if (p.activity === 'eat') p.activity = 'idle'; render(); }, 2200);
+    });
+    sfx('bite'); saveState(); render();
+  }
+
+  function doToilet() {
+    const targets = targetInView();
+    if (!targets.length) { toast('Call a pet to Bath first!'); return; }
+    sfx('flush');
+    targets.forEach(id => {
+      state.pets[id].activity = 'toilet';
+      state.pets[id].clean = clamp(state.pets[id].clean + 12);
+      state.pets[id].energy = clamp(state.pets[id].energy + 8);
+      say(id, 'Shy... all better! ✨', 1900);
+      setTimeout(() => { if (state.pets[id].activity === 'toilet') state.pets[id].activity = 'idle'; render(); }, 2000);
+    });
+    state.hearts += 2; addXp(8); saveState(); render();
+  }
+
+  function doRinse() {
+    const targets = targetInView();
+    if (!targets.length) { toast('Call a pet to Bath first!'); return; }
+    document.querySelectorAll('.soap-foam').forEach(b => b.remove());
+    soapMode = false;
+    targets.forEach(id => {
+      state.pets[id].clean = 100;
+      state.pets[id].love = clamp(state.pets[id].love + 6);
+      state.pets[id].activity = 'idle';
+      happyPulse[id] = true; setTimeout(() => { happyPulse[id] = false; render(); }, 900);
+      say(id, 'So sparkly clean! ✨');
+    });
+    state.hearts += 5; addXp(14); sfx('bubble'); saveState(); render();
+  }
+
+  function toggleLamp() { state.lampOn = !state.lampOn; sfx('click'); saveState(); render(); }
+
+  function bringBothTogether() {
+    if (state.camera === 'outing') return;
+    ['jjoo', 'stell'].forEach(id => {
+      state.pets[id].room = state.camera;
+      state.pets[id].activity = state.camera === 'bedroom' ? 'sleep' : 'holdHands';
+      state.pets[id].love = clamp(state.pets[id].love + 8);
+    });
+    state.selected = null;
+    state.hearts += 5; addXp(12); sfx('heart');
+    particle('💕', 50, 44);
+    toast('Both girls holding hands together! 💕');
+    saveState(); render();
+  }
+
+  function triggerCoupleChat() {
+    const pool = CHAT_PAIRS[state.camera] || CHAT_PAIRS.living;
+    const pair = pool[Math.floor(Math.random() * pool.length)];
+    say('jjoo', pair[0], 2900); petVoice('jjoo');
+    setTimeout(() => { say('stell', pair[1], 2900); petVoice('stell'); }, 2200);
+  }
+
+  /* =========================================================
+     TAP (CONTOUR OUTLINE ONLY) VS DRAG (STROKE / PETTING)
+  ========================================================= */
+  function attachPetGestures() {
+    document.querySelectorAll('#layer-pets .pet-root').forEach(el => {
+      const id = el.dataset.pet;
+      let startX = 0, startY = 0, moved = false, lastPet = 0;
+
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        startX = e.clientX; startY = e.clientY; moved = false;
+        el.setPointerCapture?.(e.pointerId);
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!(e.buttons === 1 || e.pointerType === 'touch')) return;
+        const dist = Math.hypot(e.clientX - startX, e.clientY - startY);
+        if (dist > 12) {
+          moved = true;
+          const now = Date.now();
+          const rect = document.getElementById('stage-frame').getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / rect.width) * 100;
+          const py = ((e.clientY - rect.top) / rect.height) * 100;
+
+          if (soapMode && state.camera === 'bath') {
+            if (now - lastPet > 85) {
+              lastPet = now;
+              const f = document.createElement('div');
+              f.className = 'soap-foam';
+              f.style.width = f.style.height = (14 + Math.random()*18) + 'px';
+              f.style.left = px + '%'; f.style.top = py + '%';
+              document.getElementById('stage-frame').appendChild(f);
+              state.pets[id].clean = clamp(state.pets[id].clean + 4);
+              sfx('bubble'); renderBars(id);
+            }
+            return;
+          }
+          if (now - lastPet > 320) {
+            lastPet = now;
+            state.pets[id].love = clamp(state.pets[id].love + 3);
+            state.pets[id].fun = clamp(state.pets[id].fun + 2);
+            state.hearts += 1; addXp(4);
+            happyPulse[id] = true; setTimeout(() => { happyPulse[id] = false; render(); }, 650);
+            petVoice(id, 'pet');
+            particle(Math.random() > 0.35 ? '❤️' : '✨', px, py);
+            renderBars(id);
+          }
+        }
+      });
+      el.addEventListener('pointerup', (e) => {
+        e.stopPropagation();
+        if (moved) return;
+        state.selected = (state.selected === id) ? null : id;
+        sfx('click'); petVoice(id, 'happy');
+        render();
+      });
+    });
+  }
+
+  // Clicking empty background deselects pet outline
+  document.getElementById('scene-svg').addEventListener('pointerdown', (e) => {
+    if (e.target.closest?.('.pet-root')) return;
+    if (state.selected) { state.selected = null; render(); }
+  });
+
+  // Top pet mini-cards jump camera to that pet's room & select her
+  ['jjoo', 'stell'].forEach(id => {
+    document.getElementById('card-' + id).onclick = () => {
+      state.camera = state.pets[id].room;
+      state.selected = id;
+      sfx('click'); render();
+    };
+  });
+
+  // Bottom dock Room navigation (independent movement!)
+  document.querySelectorAll('.dock-btn[data-room]').forEach(btn => {
+    btn.onclick = () => {
+      const target = btn.dataset.room;
+      if (target === 'outings') { openOutingsModal(); return; }
+      soapMode = false;
+      if (state.selected) {
+        const p = state.pets[state.selected];
+        p.room = target;
+        p.activity = target === 'bedroom' ? 'sleep' : 'idle';
+        toast(`Moved ${state.selected==='jjoo'?'Jjoojebi':'Stellnyang'} to ${target.charAt(0).toUpperCase()+target.slice(1)}!`);
+      }
+      state.camera = target;
+      sfx('click'); saveState(); render();
+    };
+  });
+  document.getElementById('btn-together').onclick = bringBothTogether;
+  document.getElementById('btn-return-home').onclick = () => {
+    ['jjoo', 'stell'].forEach(id => { state.pets[id].room = 'living'; state.pets[id].activity = 'holdHands'; });
+    state.camera = 'living'; saveState(); render();
+  };
+  document.getElementById('call-jjoo').onclick = () => { state.pets.jjoo.room = state.camera; state.pets.jjoo.activity = state.camera==='bedroom'?'sleep':'idle'; state.selected = 'jjoo'; saveState(); render(); };
+  document.getElementById('call-stell').onclick = () => { state.pets.stell.room = state.camera; state.pets.stell.activity = state.camera==='bedroom'?'sleep':'idle'; state.selected = 'stell'; saveState(); render(); };
+  document.getElementById('call-both').onclick = bringBothTogether;
+
+  /* =========================================================
+     MODALS: SHOP, OUTINGS, MEMORIES, MUSIC, SETTINGS
+  ========================================================= */
+  const openM = (id) => { sfx('click'); document.getElementById(id).classList.add('open'); };
+  const closeM = (id) => document.getElementById(id).classList.remove('open');
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => closeM(b.dataset.close));
+  document.querySelectorAll('.modal-bg').forEach(bg => bg.onclick = (e) => { if (e.target === bg) bg.classList.remove('open'); });
+
+  function openShop(tab = 'food') {
+    shopTab = tab;
+    document.querySelectorAll('[data-shoptab]').forEach(b => b.classList.toggle('active', b.dataset.shoptab === tab));
+    document.getElementById('wardrobe-target-row').style.display = tab === 'wardrobe' ? 'flex' : 'none';
+    const grid = document.getElementById('shop-grid');
+    if (tab === 'food') {
+      grid.innerHTML = FOODS.map(f => `<div class="item-card"><div class="emoji">${f.emoji}</div><div class="name">${f.name}</div><div class="sub">+${f.full} Full</div><button class="cozy-btn" data-sf="${f.id}">Serve 🪙${f.cost}</button></div>`).join('');
+      grid.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => {
+        if (state.camera !== 'kitchen') {
+          const targets = state.selected ? [state.selected] : ['jjoo','stell'];
+          targets.forEach(id => state.pets[id].room = 'kitchen');
+          state.camera = 'kitchen';
+        }
+        buyAndServeFood(b.dataset.sf); closeM('modal-shop');
+      });
+    } else {
+      grid.innerHTML = ACCESSORIES.map(a => {
+        const owned = state.ownedAcc.includes(a.id);
+        const eq = state.pets[dressTarget].acc === a.id;
+        const lock = state.level < a.minLv;
+        const act = eq ? `<button class="cozy-btn pink" disabled>Worn ✓</button>`
+          : owned ? `<button class="cozy-btn sky" data-eqa="${a.id}">Wear</button>`
+          : lock ? `<button class="cozy-btn" disabled>Lv.${a.minLv}</button>`
+          : `<button class="cozy-btn" data-buya="${a.id}">🪙 ${a.cost}</button>`;
+        return `<div class="item-card ${lock && !owned ? 'locked' : ''}"><div class="emoji">${a.emoji}</div><div class="name">${a.name}</div>${act}</div>`;
+      }).join('');
+      grid.querySelectorAll('[data-buya]').forEach(btn => btn.onclick = () => {
+        const a = ACCESSORIES.find(x => x.id === btn.dataset.buya);
+        if (state.coins < a.cost) { toast('Not enough coins!'); return; }
+        state.coins -= a.cost; state.ownedAcc.push(a.id); state.pets[dressTarget].acc = a.id;
+        sfx('coin'); saveState(); render(); openShop('wardrobe');
+      });
+      grid.querySelectorAll('[data-eqa]').forEach(btn => btn.onclick = () => {
+        state.pets[dressTarget].acc = btn.dataset.eqa; sfx('click'); saveState(); render(); openShop('wardrobe');
+      });
+    }
+    openM('modal-shop');
+  }
+  document.getElementById('btn-shop').onclick = () => openShop('food');
+  document.querySelectorAll('[data-shoptab]').forEach(b => b.onclick = () => openShop(b.dataset.shoptab));
+  document.getElementById('dress-jjoo').onclick = () => { dressTarget = 'jjoo'; openShop('wardrobe'); };
+  document.getElementById('dress-stell').onclick = () => { dressTarget = 'stell'; openShop('wardrobe'); };
+
+  function openOutingsModal() {
+    const grid = document.getElementById('outings-grid');
+    grid.innerHTML = OUTINGS.map(o => {
+      const lock = state.level < o.lv;
+      if (lock) return `<div class="item-card locked"><div class="emoji">${o.emoji}</div><div class="name">${o.name}</div><button class="cozy-btn" disabled>🔒 Lv.${o.lv}</button></div>`;
+      return `<div class="item-card"><div class="emoji">${o.emoji}</div><div class="name">${o.name}</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;">
+          <button class="cozy-btn" data-goc="${o.id}">🪙 ${o.coins}</button>
+          <button class="cozy-btn pink" data-goh="${o.id}">❤️ ${o.hearts}</button>
+        </div></div>`;
+    }).join('');
+    grid.querySelectorAll('[data-goc]').forEach(b => b.onclick = () => goOuting(b.dataset.goc, 'coin'));
+    grid.querySelectorAll('[data-goh]').forEach(b => b.onclick = () => goOuting(b.dataset.goh, 'heart'));
+    openM('modal-outings');
+  }
+  function goOuting(id, mode) {
+    const o = OUTINGS.find(x => x.id === id);
+    if (mode === 'coin') { if (state.coins < o.coins) { toast('Not enough Coins!'); return; } state.coins -= o.coins; }
+    else { if (state.hearts < o.hearts) { toast('Not enough Hearts!'); return; } state.hearts -= o.hearts; }
+    state.activeOuting = o.id; state.camera = 'outing'; state.selected = null;
+    ['jjoo','stell'].forEach(k => { state.pets[k].room = 'outing'; state.pets[k].activity = 'holdHands'; state.pets[k].fun = clamp(state.pets[k].fun + 24); state.pets[k].love = clamp(state.pets[k].love + 16); });
+    if (!state.memories.includes(o.name)) state.memories.push(o.name);
+    addXp(24); sfx('heart'); closeM('modal-outings'); saveState(); render();
+    triggerCoupleChat();
+  }
+  document.getElementById('ex-h2c').onclick = () => { if (state.hearts < 5) { toast('Need 5 ❤️'); return; } state.hearts -= 5; state.coins += 25; sfx('coin'); saveState(); render(); };
+  document.getElementById('ex-c2h').onclick = () => { if (state.coins < 30) { toast('Need 30 🪙'); return; } state.coins -= 30; state.hearts += 5; sfx('heart'); saveState(); render(); };
+
+  document.getElementById('btn-memories').onclick = () => {
+    document.getElementById('memories-body').innerHTML = state.memories.map(m => `<div class="row-box"><span>📸 <b>${m}</b></span><span>✓</span></div>`).join('');
+    openM('modal-memories');
+  };
+  document.getElementById('btn-music').onclick = () => openM('modal-music');
+  document.getElementById('btn-bgm-toggle').onclick = toggleBgm;
+  document.getElementById('bgm-vol').oninput = (e) => { state.bgmVol = parseFloat(e.target.value); if (customBgm) customBgm.volume = state.bgmVol; };
+  document.getElementById('input-rude').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    if (customBgm) customBgm.pause();
+    customBgm = new Audio(URL.createObjectURL(f)); customBgm.loop = true;
+    document.getElementById('track-label').textContent = f.name;
+    bgmPlaying = false; toggleBgm();
+  };
+  document.getElementById('btn-settings').onclick = () => openM('modal-settings');
+  document.getElementById('btn-mute').onclick = () => { state.muted = !state.muted; saveState(); render(); };
+  document.getElementById('btn-export').onclick = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'jjoo-stell-save.json'; a.click();
+  };
+  document.getElementById('input-import').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(txt => { localStorage.setItem(SAVE_KEY, txt); state = loadState(); render(); toast('Save imported! 💕'); });
+  };
+  let resetStep = false;
+  document.getElementById('btn-reset').onclick = (e) => {
+    if (!resetStep) { resetStep = true; e.target.textContent = 'Tap again'; setTimeout(() => { resetStep = false; e.target.textContent = 'Reset'; }, 2800); return; }
+    localStorage.removeItem(SAVE_KEY); state = structuredClone(defaultState); resetStep = false;
+    e.target.textContent = 'Reset'; closeM('modal-settings'); render(); toast('Progress reset!');
+  };
+  document.getElementById('btn-lu-close').onclick = () => document.getElementById('lu-overlay').classList.remove('open');
+
+  /* =========================================================
+     STAR CATCH MINI-GAME
+  ========================================================= */
+  const mgO = document.getElementById('mg-overlay'), mgC = document.getElementById('mg-canvas'), mgCtx = mgC.getContext('2d');
+  let mgOn = false, mgScore = 0, mgTime = 45, mgLives = 3, mgX = 0.5, mgItems = [], mgT = null, mgRaf = null;
+  function startMiniGame() {
+    mgO.classList.add('open');
+    const r = mgC.getBoundingClientRect(); mgC.width = Math.max(300, r.width); mgC.height = Math.max(300, r.height);
+    mgOn = true; mgScore = 0; mgTime = 45; mgLives = 3; mgItems = []; mgX = 0.5;
+    document.getElementById('mg-score').textContent = 0; document.getElementById('mg-time').textContent = 45;
+    document.getElementById('mg-lives').textContent = '❤️❤️❤️';
+    mgT = setInterval(() => { if (!mgOn) return; mgTime--; document.getElementById('mg-time').textContent = mgTime; if (mgTime <= 0) endMiniGame(); }, 1000);
+    mgLoop();
+  }
+  const moveMg = (cx) => { const r = mgC.getBoundingClientRect(); mgX = Math.max(0.08, Math.min(0.92, (cx - r.left) / r.width)); };
+  mgC.addEventListener('pointermove', e => { if (mgOn) moveMg(e.clientX); });
+  mgC.addEventListener('pointerdown', e => { if (mgOn) moveMg(e.clientX); });
+  function mgLoop() {
+    if (!mgOn) return;
+    const w = mgC.width, h = mgC.height; mgCtx.clearRect(0, 0, w, h);
+    if (Math.random() < 0.045) {
+      const r = Math.random();
+      mgItems.push({ x: 0.08 + Math.random()*0.84, y: -0.05, vy: 0.006 + Math.random()*0.004, t: r < 0.48 ? '⭐' : r < 0.78 ? '🍓' : r < 0.88 ? '💖' : '⛈️' });
+    }
+    const px = mgX * w, py = h - 54;
+    mgCtx.font = '44px sans-serif'; mgCtx.textAlign = 'center'; mgCtx.fillText('🧺', px, py + 12);
+    for (let i = mgItems.length - 1; i >= 0; i--) {
+      const it = mgItems[i]; it.y += it.vy;
+      const ix = it.x * w, iy = it.y * h;
+      mgCtx.font = '32px sans-serif'; mgCtx.fillText(it.t, ix, iy);
+      if (Math.abs(ix - px) < 40 && Math.abs(iy - py) < 34) {
+        if (it.t === '⛈️') {
+          mgLives--; document.getElementById('mg-lives').textContent = '❤️'.repeat(Math.max(0, mgLives));
+          if (mgLives <= 0) { endMiniGame(); return; }
+        } else {
+          mgScore += it.t === '💖' ? 20 : 10; document.getElementById('mg-score').textContent = mgScore; sfx('coin');
+        }
+        mgItems.splice(i, 1);
+      } else if (it.y > 1.08) mgItems.splice(i, 1);
+    }
+    mgRaf = requestAnimationFrame(mgLoop);
+  }
+  function endMiniGame() {
+    mgOn = false; clearInterval(mgT); cancelAnimationFrame(mgRaf); mgO.classList.remove('open');
+    const coins = Math.max(12, Math.floor(mgScore / 4));
+    state.coins += coins; addXp(Math.max(8, Math.floor(mgScore / 10)));
+    toast(`Star Catch done! Earned +${coins} 🪙!`); saveState(); render();
+  }
+  document.getElementById('btn-mg-exit').onclick = endMiniGame;
+
+  /* =========================================================
+     START SCREEN & TIMERS
+  ========================================================= */
+  document.getElementById('btn-start').onclick = () => {
+    ensureAudio();
+    document.getElementById('start-overlay').classList.add('hidden');
+    petVoice('jjoo', 'happy'); setTimeout(() => petVoice('stell', 'happy'), 180);
+    sfx('heart');
+    say('jjoo', 'Welcome home! 💕');
+    setTimeout(() => say('stell', 'Let’s play together! ✨'), 1300);
+  };
+
+  setInterval(() => {
+    ['jjoo', 'stell'].forEach(id => {
+      if (state.pets[id].activity === 'sleep' || Math.random() > 0.45) return;
+      blinking[id] = true; render();
+      setTimeout(() => { blinking[id] = false; render(); }, 160);
+    });
+  }, 3400);
+
+  setInterval(() => {
+    if (mgOn || !document.getElementById('start-overlay').classList.contains('hidden')) return;
+    if (state.pets.jjoo.room === state.pets.stell.room && state.pets.jjoo.room === state.camera &&
+        state.pets.jjoo.activity !== 'sleep' && state.pets.stell.activity !== 'sleep') {
+      triggerCoupleChat();
+    }
+  }, 17000);
+
+  setInterval(() => {
+    ['jjoo', 'stell'].forEach(id => {
+      const p = state.pets[id];
+      if (p.activity === 'sleep') {
+        p.energy = clamp(p.energy + 3.2);
+        if (state.camera === 'bedroom' && p.room === 'bedroom' && Math.random() < 0.5) particle('💤', id==='jjoo'?40:60, 42);
+      } else p.energy = clamp(p.energy - 0.3);
+      p.full = clamp(p.full - 0.32);
+      p.fun = clamp(p.fun - 0.28);
+      p.clean = clamp(p.clean - 0.22);
+    });
+    renderBars('jjoo'); renderBars('stell');
+  }, 3500);
+
+  setInterval(saveState, 5000);
+  renderMiniAvatars();
+  render();
+})();
+</script>
+</body>
+</html>
